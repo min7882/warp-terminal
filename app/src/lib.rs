@@ -45,6 +45,7 @@ mod input_classifier;
 mod interval_timer;
 mod linear;
 #[cfg(any(target_os = "macos", target_os = "windows"))]
+mod locale;
 mod login_item;
 mod menu;
 mod modal;

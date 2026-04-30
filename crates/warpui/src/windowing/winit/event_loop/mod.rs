@@ -1298,8 +1298,9 @@ impl EventLoop {
                 }
 
                 let event_text = event.text.as_ref().map(|text| text.to_string());
+                let is_composing = self.ime_enabled;
                 let warp_ui_event =
-                    convert_keyboard_input_event(event, window_state, is_synthetic)?;
+                    convert_keyboard_input_event(event, window_state, is_synthetic, is_composing)?;
                 Some(ConvertedEvent::KeyDownWithTypedCharacters {
                     chars: event_text,
                     event: warp_ui_event,
