@@ -808,18 +808,10 @@ pub enum NotificationsTrigger {
 impl NotificationsTrigger {
     pub fn discovery_banner_copy(&self) -> &'static str {
         match self {
-            NotificationsTrigger::LongRunningCommand(..) => {
-                "Warp can notify you when long-running commands finish."
-            }
-            NotificationsTrigger::AgentTaskCompleted(..) => {
-                "Warp can notify you when an agent finishes responding."
-            }
-            NotificationsTrigger::NeedsAttention => {
-                "Warp can notify you when a command or agent needs your attention."
-            }
-            NotificationsTrigger::PasswordPrompt => {
-                "Warp can notify you when you're prompted to enter a password."
-            }
+            NotificationsTrigger::LongRunningCommand(..) => crate::locale::NOTIF_LONG_RUNNING_CMD,
+            NotificationsTrigger::AgentTaskCompleted(..) => crate::locale::NOTIF_AGENT_COMPLETED,
+            NotificationsTrigger::NeedsAttention => crate::locale::NOTIF_NEEDS_ATTENTION,
+            NotificationsTrigger::PasswordPrompt => crate::locale::NOTIF_PASSWORD_PROMPT,
         }
     }
 
@@ -847,9 +839,9 @@ impl NotificationsTrigger {
         let (title_suffix, body_prefix) = match self {
             LongRunningCommand(command_succeeded, block_duration) => {
                 let status = if *command_succeeded {
-                    "finished"
+                    crate::locale::NOTIF_FINISHED
                 } else {
-                    "failed"
+                    crate::locale::NOTIF_FAILED
                 };
 
                 let duration_seconds = block_duration.as_secs_f32();
@@ -860,21 +852,29 @@ impl NotificationsTrigger {
                 };
 
                 (
-                    format!(" {status} after {duration_seconds}s"),
-                    "Latest output: ".to_string(),
+                    format!("{status} ({duration_seconds}초 후)"),
+                    crate::locale::NOTIF_LATEST_OUTPUT_PREFIX.to_string(),
                 )
             }
             AgentTaskCompleted(command_succeeded) => {
                 if *command_succeeded {
-                    (" finished".to_string(), "Latest output: ".to_string())
+                    (
+                        crate::locale::NOTIF_FINISHED.to_string(),
+                        crate::locale::NOTIF_LATEST_OUTPUT_PREFIX.to_string(),
+                    )
                 } else {
-                    (" failed".to_string(), "Error: ".to_string())
+                    (
+                        crate::locale::NOTIF_FAILED.to_string(),
+                        crate::locale::NOTIF_ERROR_PREFIX.to_string(),
+                    )
                 }
             }
-            NotificationsTrigger::NeedsAttention => (" blocked".to_string(), "".to_string()),
+            NotificationsTrigger::NeedsAttention => {
+                (crate::locale::NOTIF_BLOCKED.to_string(), "".to_string())
+            }
             PasswordPrompt => (
-                " is waiting for a password".to_string(),
-                "Latest output: ".to_string(),
+                crate::locale::NOTIF_WAITING_PASSWORD.to_string(),
+                crate::locale::NOTIF_LATEST_OUTPUT_PREFIX.to_string(),
             ),
         };
 
@@ -3705,13 +3705,11 @@ impl TerminalView {
         let slow_bootstrap_banner = ctx.add_typed_action_view(|_| {
             Banner::<TerminalAction>::new_with_buttons(
                 BannerTextContent::formatted_text(vec![
-                    FormattedTextFragment::plain_text(
-                        "Seems like your shell is taking a while to start...  ",
-                    ),
-                    FormattedTextFragment::hyperlink("More info", KNOWN_ISSUES_URL),
+                    FormattedTextFragment::plain_text(crate::locale::BANNER_SHELL_SLOW),
+                    FormattedTextFragment::hyperlink(crate::locale::BANNER_MORE_INFO, KNOWN_ISSUES_URL),
                 ]),
                 vec![BannerTextButton::new(
-                    "Show initialization block".to_string(),
+                    crate::locale::BANNER_SLOW_BOOTSTRAP_BUTTON.to_string(),
                     Rc::new(|event_ctx, _ctx, _position| {
                         event_ctx.dispatch_typed_action(BannerAction::<TerminalAction>::Action(
                             TerminalAction::ShowInitializationBlock,
@@ -3731,14 +3729,14 @@ impl TerminalView {
 
         let control_master_error_banner = ctx.add_typed_action_view(|_| {
             Banner::new(BannerTextContent::formatted_text(vec![
-                FormattedTextFragment::plain_text("Seems like your completions are not working ("),
-                FormattedTextFragment::hyperlink("more info", CONTROLMASTER_ISSUES_URL),
-                FormattedTextFragment::plain_text("). Enabling tmux warpification in "),
+                FormattedTextFragment::plain_text(crate::locale::BANNER_COMPLETIONS_NOT_WORKING_1),
+                FormattedTextFragment::hyperlink(crate::locale::BANNER_COMPLETIONS_MORE_INFO, CONTROLMASTER_ISSUES_URL),
+                FormattedTextFragment::plain_text(crate::locale::BANNER_COMPLETIONS_NOT_WORKING_2),
                 FormattedTextFragment::hyperlink_action(
-                    "settings",
+                    crate::locale::BANNER_COMPLETIONS_SETTINGS_LINK,
                     TerminalAction::ShowWarpifySettings,
                 ),
-                FormattedTextFragment::plain_text(" may resolve this issue."),
+                FormattedTextFragment::plain_text(""),
             ]))
         });
 
@@ -3748,10 +3746,8 @@ impl TerminalView {
 
         let incompatible_configuration_banner = ctx.add_typed_action_view(|_| {
             Banner::new(BannerTextContent::formatted_text(vec![
-                FormattedTextFragment::plain_text(
-                    "Your shell configuration is incompatible with Warp...  ",
-                ),
-                FormattedTextFragment::hyperlink("More info", KNOWN_ISSUES_URL),
+                FormattedTextFragment::plain_text(crate::locale::BANNER_INCOMPATIBLE_SHELL),
+                FormattedTextFragment::hyperlink(crate::locale::BANNER_MORE_INFO, KNOWN_ISSUES_URL),
             ]))
         });
 
@@ -3762,18 +3758,14 @@ impl TerminalView {
         let emacs_bindings_banner = ctx.add_typed_action_view(|_| {
             Banner::new_with_buttons(
                 BannerTextContent::formatted_text(vec![
-                    FormattedTextFragment::plain_text("Did you intend "),
-                    FormattedTextFragment::inline_code("ctrl-a"),
-                    FormattedTextFragment::plain_text("/"),
-                    FormattedTextFragment::inline_code("ctrl-e"),
-                    FormattedTextFragment::plain_text(" to move the cursor?"),
+                    FormattedTextFragment::plain_text(crate::locale::BANNER_EMACS_QUESTION_1),
                 ]),
                 // Here, we use DismissalType::Temporary and DismissalType::Permanent variants
                 // as stand-ins for changing bindings vs. leaving them as-is.
                 // TODO(Linear PLAT-512): update Banner to support generic event type.
                 vec![
                     BannerTextButton::new(
-                        String::from("Yes, use Emacs-style bindings"),
+                        String::from(crate::locale::BANNER_EMACS_YES),
                         Rc::new(|event_ctx, _app_ctx, _| {
                             event_ctx.dispatch_typed_action(
                                 BannerAction::<TerminalAction>::Dismiss(DismissalType::Temporary),
@@ -3781,7 +3773,7 @@ impl TerminalView {
                         }),
                     ),
                     BannerTextButton::new(
-                        String::from("No, keep IDE bindings"),
+                        String::from(crate::locale::BANNER_EMACS_NO),
                         Rc::new(|event_ctx, _app_ctx, _| {
                             event_ctx.dispatch_typed_action(
                                 BannerAction::<TerminalAction>::Dismiss(DismissalType::Permanent),
@@ -20597,23 +20589,18 @@ impl TerminalView {
         let show_banner = if honor_ps1 {
             let banner_content = if shell_plugins.contains("p10k_unsupported") {
                 Some(BannerTextContent::formatted_text(vec![
-                    FormattedTextFragment::bold("Powerlevel10k now supports Warp!  "),
-                    FormattedTextFragment::plain_text(
-                        "You seem to be running an older (unsupported) version, please follow ",
-                    ),
+                    FormattedTextFragment::bold(crate::locale::BANNER_P10K_OLD_1),
+                    FormattedTextFragment::plain_text(crate::locale::BANNER_P10K_OLD_2),
                     FormattedTextFragment::hyperlink(
-                        "these instructions",
+                        crate::locale::BANNER_P10K_INSTRUCTIONS,
                         P10K_UPDATE_INSTRUCTIONS_URL,
                     ),
-                    FormattedTextFragment::plain_text(" to update to the latest version."),
+                    FormattedTextFragment::plain_text(crate::locale::BANNER_P10K_OLD_3),
                 ]))
             } else if shell_plugins.contains("pure") {
                 Some(BannerTextContent::formatted_text(vec![
-                    FormattedTextFragment::plain_text(
-                        "Pure is not yet supported in Warp. You might consider one of the \
-                        supported prompts as an alternative.  ",
-                    ),
-                    FormattedTextFragment::hyperlink("Learn more", PROMPT_COMPATIBILITY_URL),
+                    FormattedTextFragment::plain_text(crate::locale::BANNER_PURE_UNSUPPORTED),
+                    FormattedTextFragment::hyperlink(crate::locale::BANNER_LEARN_MORE, PROMPT_COMPATIBILITY_URL),
                 ]))
             } else {
                 None
