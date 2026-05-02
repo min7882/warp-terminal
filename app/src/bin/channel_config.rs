@@ -100,7 +100,7 @@ pub fn load_config_from_generator(channel: &str) -> ChannelConfig {
 fn fallback_release_channel_config(channel: &str) -> Option<ChannelConfig> {
     match channel {
         "stable" => Some(ChannelConfig {
-            app_id: AppId::new("dev", "warp", "Warp-Stable"),
+            app_id: AppId::new("dev", "warp", "Warp"),
             logfile_name: "warp.log".into(),
             server_config: WarpServerConfig::production(),
             oz_config: OzConfig::production(),
