@@ -963,6 +963,7 @@ impl Element for AltScreenElement {
                 self.middle_mouse_down(to_local(*position), ctx)
             }
             Event::TypedCharacters { chars } => self.typed_characters(chars, ctx),
+            Event::ImeCommit { chars } => self.typed_characters(chars, ctx),
             Event::DragAndDropFiles { paths, .. } if in_bounds => {
                 self.drag_and_drop_file(paths, ctx)
             }

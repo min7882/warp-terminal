@@ -623,6 +623,14 @@ impl EditorElement {
         updated
     }
 
+    fn ime_commit(&self, chars: &str, ctx: &mut EventContext) -> bool {
+        if self.view_snapshot.is_focused {
+            ctx.dispatch_typed_action(EditorAction::ImeCommit(UserInput::new(chars)));
+            return true;
+        }
+        false
+    }
+
     fn typed_characters(&self, chars: &str, ctx: &mut EventContext) -> bool {
         if self.view_snapshot.is_focused {
             if self.vim_mode.is_some() {
@@ -2190,6 +2198,7 @@ impl Element for EditorElement {
                 key_code, state, ..
             } => self.modifier_key_change(key_code, state, ctx),
             Event::TypedCharacters { chars } => self.typed_characters(chars, ctx),
+            Event::ImeCommit { chars } => self.ime_commit(chars, ctx),
             Event::DragAndDropFiles { paths, location } => {
                 self.drag_and_drop_file(paths.clone(), *location, ctx)
             }

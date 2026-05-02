@@ -8603,6 +8603,11 @@ impl Input {
     }
 
     fn handle_editor_event(&mut self, event: &EditorEvent, ctx: &mut ViewContext<Self>) {
+        // Preedit (IME composition) updates are ephemeral — skip all processing.
+        if matches!(event, EditorEvent::Edited(EditOrigin::ImeMarkedText)) {
+            return;
+        }
+
         // We want to clear the token description hover on any editor action
         self.hide_x_ray(ctx);
 
@@ -8829,8 +8834,8 @@ impl Input {
                                 .as_ref(ctx)
                                 .should_run_input_autodetection(ctx)
                     }
-                    // System edits should never trigger autodetection.
-                    EditOrigin::SystemEdit => false,
+                    // System edits and preedit updates should never trigger autodetection.
+                    EditOrigin::SystemEdit | EditOrigin::ImeMarkedText => false,
                 };
 
                 // Abort any autodetection work on the old buffer state.
@@ -11531,6 +11536,29 @@ impl Input {
         self.insert_internal(text, EditOrigin::UserInitiated, ctx)
     }
 
+    pub fn set_marked_text(
+        &mut self,
+        marked_text: &str,
+        selected_range: &std::ops::Range<usize>,
+        ctx: &mut ViewContext<Self>,
+    ) {
+        self.editor.update(ctx, |editor, ctx| {
+            editor.set_marked_text(marked_text, selected_range, ctx);
+        });
+    }
+
+    pub fn clear_marked_text(&mut self, ctx: &mut ViewContext<Self>) {
+        self.editor.update(ctx, |editor, ctx| {
+            editor.clear_marked_text(ctx);
+        });
+    }
+
+    pub fn ime_commit(&mut self, text: &str, ctx: &mut ViewContext<Self>) {
+        self.editor.update(ctx, |editor, ctx| {
+            editor.ime_commit(text, ctx);
+        });
+    }
+
     pub fn has_pending_command(&self) -> bool {
         self.has_pending_command
     }
@@ -13104,7 +13132,7 @@ impl Input {
             EditOrigin::SystemEdit => {
                 editor.system_insert(text, PlainTextEditorViewAction::SystemInsert, ctx)
             }
-            EditOrigin::SyncedTerminalInput | EditOrigin::RemoteEdit => (),
+            EditOrigin::SyncedTerminalInput | EditOrigin::RemoteEdit | EditOrigin::ImeMarkedText => (),
         });
         ctx.notify();
         true

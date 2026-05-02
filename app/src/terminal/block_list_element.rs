@@ -1301,6 +1301,13 @@ impl BlockListElement {
         true
     }
 
+    fn ime_commit(&mut self, chars: &str, ctx: &mut EventContext) -> bool {
+        if self.is_terminal_focused && !chars.is_empty() {
+            ctx.dispatch_typed_action(TerminalAction::ImeCommit(chars.to_string()));
+        }
+        true
+    }
+
     fn set_marked_text(
         &mut self,
         marked_text: &str,
@@ -4611,6 +4618,7 @@ impl Element for BlockListElement {
             }
             Event::MouseMoved { position, .. } => self.mouse_moved(*position, app, ctx),
             Event::TypedCharacters { chars } => self.typed_characters(chars, ctx),
+            Event::ImeCommit { chars } => self.ime_commit(chars, ctx),
             Event::MiddleMouseDown { position, .. } => self.middle_mouse_down(*position, ctx),
             Event::SetMarkedText {
                 marked_text,

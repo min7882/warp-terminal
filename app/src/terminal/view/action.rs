@@ -201,6 +201,7 @@ pub enum TerminalAction {
     },
     KeyDown(String),
     TypedCharacters(String),
+    ImeCommit(String),
     ContextMenu(ContextMenuAction),
     // IMPORTANT: Do not add a binding for ctrl_d, as we don't want this behavior to leak out to
     // parts of the terminal unrelated to the block list
@@ -552,6 +553,7 @@ impl fmt::Debug for TerminalAction {
             ControlSequence(_) => f.write_str("ControlSequence"),
             KeyDown(_) => f.write_str("KeyDown"),
             TypedCharacters(_) => f.write_str("TypedCharacters"),
+            ImeCommit(_) => f.write_str("ImeCommit"),
             NotificationsDiscoveryBanner(action) => {
                 write!(f, "NotificationsDiscoveryBanner({action:?})")
             }

@@ -7590,9 +7590,15 @@ impl TerminalView {
         if !FeatureFlag::ImeMarkedText.is_enabled() {
             return;
         }
-        self.model
-            .lock()
-            .set_marked_text(marked_text, selected_range);
+        if self.should_write_typed_chars_to_pty(ctx) {
+            self.model
+                .lock()
+                .set_marked_text(marked_text, selected_range);
+        } else {
+            self.input.update(ctx, |input, ctx| {
+                input.set_marked_text(marked_text, selected_range, ctx);
+            });
+        }
         ctx.notify();
     }
 
@@ -7600,8 +7606,26 @@ impl TerminalView {
         if !FeatureFlag::ImeMarkedText.is_enabled() {
             return;
         }
-        self.model.lock().clear_marked_text();
+        if self.should_write_typed_chars_to_pty(ctx) {
+            self.model.lock().clear_marked_text();
+        } else {
+            self.input.update(ctx, |input, ctx| {
+                input.clear_marked_text(ctx);
+            });
+        }
         ctx.notify();
+    }
+
+    fn ime_commit_on_terminal(&mut self, chars: &str, ctx: &mut ViewContext<Self>) {
+        if self.should_write_typed_chars_to_pty(ctx) {
+            self.highlighted_link.invalidate();
+            self.report_possible_typeahead(chars);
+            self.write_user_bytes_to_pty(chars.as_bytes().to_vec(), ctx);
+        } else {
+            self.update_scroll_position_locking(ScrollPositionUpdate::AfterTypedCharacters, ctx);
+            self.input
+                .update(ctx, |input, ctx| input.ime_commit(chars, ctx));
+        }
     }
 
     pub(crate) fn write_to_pty<B: Into<Cow<'static, [u8]>>>(
@@ -24333,6 +24357,7 @@ impl TypedActionView for TerminalView {
             | ClearSelectionsWhenShellMode
             | Close
             | TypedCharacters(_)
+            | ImeCommit(_)
             | UserInputSequence(_)
             | ControlSequence(_)
             | TriggerSubshellBootstrap
@@ -24687,6 +24712,7 @@ impl TypedActionView for TerminalView {
             ControlSequence(bytes) => self.control_sequence_on_terminal(bytes, ctx),
             KeyDown(chars) => self.keydown_on_terminal(chars, ctx),
             TypedCharacters(chars) => self.typed_characters_on_terminal(chars, ctx),
+            ImeCommit(chars) => self.ime_commit_on_terminal(chars, ctx),
             CtrlD => self.ctrl_d(ctx),
             CtrlC => self.handle_ctrl_c_input_event(0, ctx),
             ClearSelectionsWhenShellMode => self.clear_selections_when_shell_mode(ctx),
