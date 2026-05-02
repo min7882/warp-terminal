@@ -149,6 +149,48 @@ fn test_set_marked_text_vim_normal_mode() {
 }
 
 #[test]
+fn test_set_marked_text_korean_successive_preedit() {
+    // Verifies that successive preedit updates (Korean/Hangul IME pattern) work correctly
+    // when the ephemeral buffer is reused across keystrokes.
+    App::test((), |mut app| async move {
+        initialize_app(&mut app);
+        let _guard = FeatureFlag::ImeMarkedText.override_enabled(true);
+
+        app.add_window(WindowStyle::NotStealFocus, |ctx| {
+            let mut editor = EditorView::new_with_base_text("", Default::default(), ctx);
+
+            // Simulate Korean: ㄱ → 가 → 강 (successive preedit updates for one syllable)
+            editor.set_marked_text("ㄱ", &(1..1), ctx);
+            assert_eq!(editor.selected_text(ctx), "ㄱ");
+
+            editor.set_marked_text("가", &(1..1), ctx);  // reuses existing ephemeral buffer
+            assert_eq!(editor.selected_text(ctx), "가");
+
+            editor.set_marked_text("강", &(1..1), ctx);  // reuses again
+            assert_eq!(editor.selected_text(ctx), "강");
+
+            // Commit "강" and start next syllable
+            editor.set_marked_text("", &(0..0), ctx);
+            editor.ime_commit("강", ctx);
+            assert_eq!(editor.buffer_text(ctx), "강");
+
+            // Start second syllable: ㄴ → 나
+            editor.set_marked_text("ㄴ", &(1..1), ctx);
+            assert_eq!(editor.selected_text(ctx), "ㄴ");
+
+            editor.set_marked_text("나", &(1..1), ctx);
+            assert_eq!(editor.selected_text(ctx), "나");
+
+            editor.set_marked_text("", &(0..0), ctx);
+            editor.ime_commit("나", ctx);
+            assert_eq!(editor.buffer_text(ctx), "강나");
+
+            editor
+        });
+    });
+}
+
+#[test]
 fn test_set_marked_text_vim_insert_mode() {
     App::test((), |mut app| async move {
         initialize_app(&mut app);

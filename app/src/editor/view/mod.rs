@@ -5351,25 +5351,6 @@ impl EditorView {
         ctx.emit(Event::VimStatusUpdate)
     }
 
-    fn ime_commit(&mut self, text: &str, ctx: &mut ViewContext<Self>) {
-        // If Vim is in Normal or Visual mode, we don't want to insert any text.
-        if matches!(
-            self.vim_mode(ctx),
-            Some(VimMode::Normal) | Some(VimMode::Visual(_))
-        ) {
-            return;
-        }
-
-        self.edit(
-            ctx,
-            Edits::new().with_update_buffer(
-                PlainTextEditorViewAction::UpdateMarkedText,
-                EditOrigin::UserTyped,
-                |editor_model, ctx| editor_model.clear_marked_text_and_commit(text, ctx),
-            ),
-        )
-    }
-
     /// Similar to Self::vim_user_insert, but for keystrokes which aren't represented by a char.
     pub fn vim_keystroke(&mut self, keystroke: &Keystroke, ctx: &mut ViewContext<Self>) {
         self.vim_model.update(ctx, |vim_model, ctx| {
@@ -7485,12 +7466,13 @@ impl EditorView {
     ) {
         match event {
             EditorModelEvent::Edited { edit_origin } => {
-                // Update the autosuggestion state after an edit.
-                self.update_autosuggestion_state(ctx);
-                self.vim_maybe_enforce_cursor_line_cap(ctx);
-                self.accept_autosuggestion_keybinding_view
-                    .update(ctx, |view, ctx| view.close_menu(ctx));
-                ctx.emit(Event::Edited(*edit_origin))
+                if *edit_origin != EditOrigin::ImeMarkedText {
+                    self.update_autosuggestion_state(ctx);
+                    self.vim_maybe_enforce_cursor_line_cap(ctx);
+                    self.accept_autosuggestion_keybinding_view
+                        .update(ctx, |view, ctx| view.close_menu(ctx));
+                    ctx.emit(Event::Edited(*edit_origin));
+                }
             }
             EditorModelEvent::BufferReplaced => ctx.emit(Event::BufferReplaced),
             EditorModelEvent::SelectionsChanged => {
@@ -8091,7 +8073,7 @@ impl EditorView {
         ctx.notify();
     }
 
-    fn set_marked_text(
+    pub fn set_marked_text(
         &mut self,
         marked_text: &str,
         selected_range: &Range<usize>,
@@ -8114,7 +8096,7 @@ impl EditorView {
             ctx,
             Edits::new().with_update_buffer_options(
                 PlainTextEditorViewAction::UpdateMarkedText,
-                EditOrigin::UserTyped,
+                EditOrigin::ImeMarkedText,
                 // We don't want marked text updates to be sent to be a CRDT operation.
                 UpdateBufferOption::IsEphemeral,
                 |editor_model, ctx| {
@@ -8127,10 +8109,9 @@ impl EditorView {
                 },
             ),
         );
-        ctx.notify();
     }
 
-    fn clear_marked_text(&mut self, ctx: &mut ViewContext<Self>) {
+    pub fn clear_marked_text(&mut self, ctx: &mut ViewContext<Self>) {
         if !FeatureFlag::ImeMarkedText.is_enabled() {
             return;
         }
@@ -8138,6 +8119,20 @@ impl EditorView {
         self.editor_model.update(ctx, |editor_model, ctx| {
             editor_model.clear_marked_text(ctx);
         });
+    }
+
+    pub fn ime_commit(&mut self, text: &str, ctx: &mut ViewContext<Self>) {
+        if matches!(self.vim_mode(ctx), Some(VimMode::Normal) | Some(VimMode::Visual(_))) {
+            return;
+        }
+        self.edit(
+            ctx,
+            Edits::new().with_update_buffer(
+                PlainTextEditorViewAction::UpdateMarkedText,
+                EditOrigin::UserTyped,
+                |editor_model, ctx| editor_model.clear_marked_text_and_commit(text, ctx),
+            ),
+        )
     }
 
     /// If the editor should show any controls, render them.
@@ -8574,12 +8569,12 @@ impl TypedActionView for EditorView {
                     ctx.emit(Event::SetAIContextMenuOpen(*open));
                 }
             }
-            ImeCommit(text) => self.ime_commit(text, ctx),
             SetMarkedText {
                 marked_text,
                 selected_range,
             } => self.set_marked_text(marked_text, selected_range, ctx),
             ClearMarkedText => self.clear_marked_text(ctx),
+            ImeCommit(text) => self.ime_commit(text, ctx),
         }
 
         if self.is_focused() {

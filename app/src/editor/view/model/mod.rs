@@ -362,16 +362,20 @@ struct BufferAndDisplayMaps {
     /// The main buffer and display map.
     regular: (ModelHandle<Buffer>, ModelHandle<DisplayMap>),
 
-    /// A buffer and display map dedicated for ephemeral edits (see [`UpdateBufferOption::IsEphemeral`]).
-    /// If [`Some`], then the ephemeral buffer is active.
-    ephemeral: Option<(ModelHandle<Buffer>, ModelHandle<DisplayMap>)>,
+    /// A buffer and display map pre-allocated for ephemeral edits (see [`UpdateBufferOption::IsEphemeral`]).
+    /// Allocated once at construction and reused across preedit sessions to avoid per-keystroke
+    /// model allocation overhead. Activated and deactivated via [`ephemeral_active`].
+    persistent_ephemeral: (ModelHandle<Buffer>, ModelHandle<DisplayMap>),
+
+    /// Whether the ephemeral buffer is currently active.
+    ephemeral_active: bool,
 }
 
 impl BufferAndDisplayMaps {
     /// Returns a [`ModelHandle`] to the active [`Buffer`].
     fn buffer_handle(&self) -> &ModelHandle<Buffer> {
-        if let Some((buffer, _)) = self.ephemeral.as_ref() {
-            buffer
+        if self.ephemeral_active {
+            &self.persistent_ephemeral.0
         } else {
             &self.regular.0
         }
@@ -379,33 +383,22 @@ impl BufferAndDisplayMaps {
 
     /// Returns a [`ModelHandle`] to the active [`DisplayMap`].
     fn display_map_handle(&self) -> &ModelHandle<DisplayMap> {
-        if let Some((_, display_map)) = self.ephemeral.as_ref() {
-            display_map
+        if self.ephemeral_active {
+            &self.persistent_ephemeral.1
         } else {
             &self.regular.1
         }
     }
 
-    /// Deactivates any ephemeral state.
+    /// Deactivates ephemeral state (persistent_ephemeral buffer remains allocated for reuse).
     fn deactivate_ephemeral_state(&mut self) {
-        self.ephemeral.take();
+        self.ephemeral_active = false;
     }
 
-    /// Activates a new ephemeral state.
-    fn activate_new_ephemeral_state(&mut self, ctx: &mut ModelContext<EditorModel>) {
-        let tab_size = self.regular.1.as_ref(ctx).tab_size();
-        let ephemeral_buffer = ctx.add_model(|_| Buffer::new(""));
-        let ephemeral_display_map: ModelHandle<DisplayMap> =
-            ctx.add_model(|ctx| DisplayMap::new(ephemeral_buffer.clone(), tab_size, ctx));
-        ctx.subscribe_to_model(
-            &ephemeral_buffer,
-            EditorModel::handle_buffer_event_for_non_collaborative_editor,
-        );
-        ctx.subscribe_to_model(
-            &ephemeral_display_map,
-            EditorModel::handle_display_map_event,
-        );
-        self.ephemeral = Some((ephemeral_buffer, ephemeral_display_map));
+    /// Activates ephemeral state using the pre-allocated persistent_ephemeral buffer.
+    /// No allocation occurs — just flips the active flag.
+    fn activate_ephemeral_state(&mut self) {
+        self.ephemeral_active = true;
     }
 }
 
@@ -551,11 +544,22 @@ impl EditorModel {
         ctx.subscribe_to_model(&regular_display_map, Self::handle_display_map_event);
         let regular = (regular_buffer, regular_display_map);
 
+        let ephemeral_buffer = ctx.add_model(|_| Buffer::new(""));
+        let ephemeral_display_map =
+            ctx.add_model(|ctx| DisplayMap::new(ephemeral_buffer.clone(), tab_size, ctx));
+        ctx.subscribe_to_model(
+            &ephemeral_buffer,
+            Self::handle_buffer_event_for_non_collaborative_editor,
+        );
+        ctx.subscribe_to_model(&ephemeral_display_map, Self::handle_display_map_event);
+        let persistent_ephemeral = (ephemeral_buffer, ephemeral_display_map);
+
         Self {
             interaction_state: InteractionState::Editable,
             buffer_and_display_map: BufferAndDisplayMaps {
                 regular,
-                ephemeral: None,
+                persistent_ephemeral,
+                ephemeral_active: false,
             },
             vim_visual_tails: vec![],
             consecutive_autocomplete_insertion_edits_counter: 0,
@@ -695,10 +699,17 @@ impl EditorModel {
         // 1) we take the snapshot of the correct (regular vs. ephemeral) buffer
         // 2) we star the the batch on the correct (regular vs. ephemeral) buffer
         let restore_from_snapshot = if can_edit && edit.is_ephemeral() {
-            let snapshot = self.as_snapshot(ctx);
-            self.buffer_and_display_map
-                .activate_new_ephemeral_state(ctx);
-            Some(snapshot)
+            if self.is_ephemeral() {
+                // Already in ephemeral state from a previous preedit event.
+                // The existing ephemeral buffer already has the previous preedit text selected,
+                // so update_marked_text will replace it directly — no snapshot or new buffer needed.
+                None
+            } else {
+                // First preedit event: snapshot regular buffer and activate persistent ephemeral buffer.
+                let snapshot = self.as_snapshot(ctx);
+                self.buffer_and_display_map.activate_ephemeral_state();
+                Some(snapshot)
+            }
         } else if can_edit && self.is_ephemeral() && edit.update_buffer.is_some() {
             // We're materializing an ephemeral edit, so snapshot the ephemeral buffer
             // so that we can apply it to the regular buffer.
@@ -1273,7 +1284,7 @@ impl EditorModel {
             ctx,
             Edits::new().with_update_buffer_options(
                 PlainTextEditorViewAction::UpdateMarkedText,
-                EditOrigin::UserTyped,
+                EditOrigin::ImeMarkedText,
                 UpdateBufferOption::None,
                 |editor_model, ctx| {
                     editor_model.insert_internal("", None, SelectionInsertion::No, ctx);
@@ -2707,7 +2718,7 @@ impl EditorModel {
     }
 
     fn is_ephemeral(&self) -> bool {
-        self.buffer_and_display_map.ephemeral.is_some()
+        self.buffer_and_display_map.ephemeral_active
     }
 
     fn collaborative_buffer(&self) -> &ModelHandle<Buffer> {

@@ -43,6 +43,7 @@ impl DispatchedEvent {
             Event::DragFileExit => Some(&self.event),
             Event::SetMarkedText { .. } => Some(&self.event),
             Event::ClearMarkedText => Some(&self.event),
+            Event::ImeCommit { .. } => Some(&self.event),
         }
     }
 
@@ -210,6 +211,14 @@ pub enum Event {
     },
 
     ClearMarkedText,
+
+    /// Fired when the IME commits a composed character sequence.
+    /// Unlike `TypedCharacters`, this is dispatched during active composition
+    /// and must be handled atomically (clear preedit + insert) to avoid
+    /// going through autosuggestion / undo / CRDT machinery.
+    ImeCommit {
+        chars: String,
+    },
 }
 
 impl Event {
@@ -411,6 +420,7 @@ impl Scale for Event {
                 selected_range,
             },
             Event::ClearMarkedText => Event::ClearMarkedText,
+            Event::ImeCommit { chars } => Event::ImeCommit { chars },
         }
     }
 }

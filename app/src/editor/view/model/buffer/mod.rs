@@ -281,6 +281,10 @@ pub enum EditOrigin {
     /// This edit came from a peer.
     /// Used for collaborative editors.
     RemoteEdit,
+
+    /// An IME composition (preedit) update — ephemeral, not yet committed text.
+    /// Used for Korean/CJK input while a syllable is still being composed.
+    ImeMarkedText,
 }
 
 impl EditOrigin {

@@ -37,7 +37,7 @@ use crate::r#async::Timer;
 use crate::rendering::wgpu::renderer;
 use crate::windowing::winit::app::RequestPermissionsCallback;
 use crate::windowing::winit::window::MIN_WINDOW_SIZE;
-use crate::Event::{ClearMarkedText, SetMarkedText, TypedCharacters};
+use crate::Event::{ClearMarkedText, ImeCommit, SetMarkedText, TypedCharacters};
 use crate::{AppContext, WindowId};
 
 #[cfg(target_family = "wasm")]
@@ -503,6 +503,7 @@ pub(super) struct EventLoop {
     state: State,
     proxy: EventLoopProxy<CustomEvent>,
     ime_enabled: bool,
+    ime_composing: bool,
     /// Whether to downrank non-NVIDIA vulkan adapters. This is set to true when we detect a DRI3
     /// error that occurs when trying to present against a non-NVIDIA Vulkan adapter when the
     /// PRIME Profile is set to "Performance" mode.  It's not fully clear why this error occurs. Our
@@ -532,6 +533,7 @@ impl EventLoop {
             state: Default::default(),
             proxy,
             ime_enabled: false,
+            ime_composing: false,
             downrank_non_nvidia_vulkan_adapters: false,
             #[cfg(target_family = "wasm")]
             soft_keyboard_manager: None,
@@ -1089,10 +1091,14 @@ impl EventLoop {
                     crate::event::Event::KeyDown { keystroke, .. } => keystroke.cmd,
                     _ => false,
                 };
+                let is_composing = match &event {
+                    crate::event::Event::KeyDown { is_composing, .. } => *is_composing,
+                    _ => false,
+                };
 
                 let mut window_callbacks = self.callbacks.for_window(window.as_ref());
                 let result = window_callbacks.dispatch_event(event);
-                if !result.handled && !cmd_pressed {
+                if !result.handled && !cmd_pressed && !is_composing {
                     if let Some(chars) = chars {
                         window_callbacks.dispatch_event(TypedCharacters { chars });
                     }
@@ -1298,7 +1304,7 @@ impl EventLoop {
                 }
 
                 let event_text = event.text.as_ref().map(|text| text.to_string());
-                let is_composing = self.ime_enabled;
+                let is_composing = self.ime_enabled || self.ime_composing;
                 let warp_ui_event =
                     convert_keyboard_input_event(event, window_state, is_synthetic, is_composing)?;
                 Some(ConvertedEvent::KeyDownWithTypedCharacters {
@@ -1510,6 +1516,7 @@ impl EventLoop {
         match event {
             winit::event::Ime::Enabled => {
                 self.ime_enabled = true;
+                self.ime_composing = false;
                 self.ui_app
                     .update(|ctx| ctx.report_active_cursor_position_update());
             }
@@ -1517,6 +1524,7 @@ impl EventLoop {
                 if !self.ime_enabled {
                     return;
                 }
+                self.ime_composing = !preedit_text.is_empty();
 
                 let Some(window_state) = self.state.windows.get_mut(&winit_window_id) else {
                     return;
@@ -1529,6 +1537,11 @@ impl EventLoop {
                 };
 
                 let mut window_callbacks = self.callbacks.for_window(window.as_ref());
+                if preedit_text.is_empty() {
+                    window_callbacks.dispatch_event(ClearMarkedText);
+                    return;
+                }
+
                 window_callbacks.dispatch_event(SetMarkedText {
                     marked_text: preedit_text,
                     selected_range: cursor_position
@@ -1537,6 +1550,7 @@ impl EventLoop {
                 });
             }
             winit::event::Ime::Commit(chars) => {
+                self.ime_composing = false;
                 let Some(window_state) = self.state.windows.get_mut(&winit_window_id) else {
                     return;
                 };
@@ -1548,13 +1562,11 @@ impl EventLoop {
                 };
 
                 let mut window_callbacks = self.callbacks.for_window(window.as_ref());
-                // We clear the marked text state before inserting typed characters so that the Vim
-                // FSA knows it can interpret the committed text as a user insertion.
-                window_callbacks.dispatch_event(ClearMarkedText);
-                window_callbacks.dispatch_event(TypedCharacters { chars });
+                window_callbacks.dispatch_event(ImeCommit { chars });
             }
             winit::event::Ime::Disabled => {
                 self.ime_enabled = false;
+                self.ime_composing = false;
             }
         };
     }
