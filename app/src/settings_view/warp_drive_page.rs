@@ -139,7 +139,7 @@ impl SettingsWidget for WarpDriveHeaderWidget {
 
         let message = Container::new(
             Text::new_inline(
-                "To use Warp Drive, please create an account.".to_string(),
+                "Warp Drive를 사용하려면 계정을 생성하세요.".to_string(),
                 appearance.ui_font_family(),
                 14.,
             )
@@ -171,7 +171,7 @@ impl SettingsWidget for WarpDriveHeaderWidget {
                     }),
                     ..Default::default()
                 })
-                .with_text_label("Sign up".to_owned())
+                .with_text_label("회원 가입".to_owned())
                 .build()
                 .on_click(move |ctx, _, _| {
                     ctx.dispatch_typed_action(WarpDriveSettingsPageAction::SignUp);
@@ -248,7 +248,7 @@ impl SettingsWidget for WarpDriveToggleWidget {
                     }
                 })
                 .finish(),
-            Some("Warp Drive is a workspace in your terminal where you can save Workflows, Notebooks, Prompts, and Environment Variables for personal use or to share with a team.".into()),
+            Some("Warp Drive는 터미널 내 워크스페이스로, Workflows·Notebooks·Prompts·환경 변수를 개인 용도 또는 팀과 공유하여 저장할 수 있습니다.".into()),
         )
     }
 }

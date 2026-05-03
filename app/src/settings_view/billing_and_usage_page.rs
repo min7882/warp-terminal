@@ -81,43 +81,43 @@ use super::{
 };
 
 const HEADER_FONT_SIZE: f32 = 16.;
-const OVERAGE_USAGE_LINK_TEXT: &str = "View details on overage usage";
-const OVERAGE_TOGGLE_ADMIN_HEADER: &str = "Enable premium model usage overages";
-const OVERAGE_TOGGLE_USER_HEADER_ENABLED: &str = "Premium model usage overages are enabled";
-const OVERAGE_TOGGLE_USER_HEADER_DISABLED: &str = "Premium model usage overages are not enabled";
-const OVERAGE_TOGGLE_DESCRIPTION: &str = "Continue using premium models beyond your plan's limits. Usage is charged in $20 increments up to your spending limit, with any remaining balance charged on your scheduled billing date.";
+const OVERAGE_USAGE_LINK_TEXT: &str = "초과 사용 상세 보기";
+const OVERAGE_TOGGLE_ADMIN_HEADER: &str = "프리미엄 모델 초과 사용 활성화";
+const OVERAGE_TOGGLE_USER_HEADER_ENABLED: &str = "프리미엄 모델 초과 사용이 활성화되어 있습니다";
+const OVERAGE_TOGGLE_USER_HEADER_DISABLED: &str = "프리미엄 모델 초과 사용이 비활성화되어 있습니다";
+const OVERAGE_TOGGLE_DESCRIPTION: &str = "플랜 한도를 초과하여 프리미엄 모델을 계속 사용합니다. 지출 한도까지 $20 단위로 청구되며, 잔여 금액은 예정된 결제일에 청구됩니다.";
 const OVERAGE_TOGGLE_USER_DESCRIPTION: &str =
-    "Ask a team admin to enable overages for more AI usage.";
+    "더 많은 AI 사용을 위해 팀 관리자에게 초과 사용 활성화를 요청하세요.";
 
-const SORT_MENU_ITEM_DISPLAY_NAME_A_Z_LABEL: &str = "A to Z";
-const SORT_MENU_ITEM_DISPLAY_NAME_Z_A_LABEL: &str = "Z to A";
-const SORT_MENU_ITEM_REQUEST_USAGE_ASCENDING_LABEL: &str = "Usage ascending";
-const SORT_MENU_ITEM_REQUEST_USAGE_DESCENDING_LABEL: &str = "Usage descending";
+const SORT_MENU_ITEM_DISPLAY_NAME_A_Z_LABEL: &str = "가나다 오름차순";
+const SORT_MENU_ITEM_DISPLAY_NAME_Z_A_LABEL: &str = "가나다 내림차순";
+const SORT_MENU_ITEM_REQUEST_USAGE_ASCENDING_LABEL: &str = "사용량 오름차순";
+const SORT_MENU_ITEM_REQUEST_USAGE_DESCENDING_LABEL: &str = "사용량 내림차순";
 
 const AUTO_RELOAD_EXCEED_LIMIT_WARNING_STRING: &str =
-    "Auto reload is disabled, as the next reload would exceed your monthly spend limit. Increase your limit to use auto reload.";
+    "다음 자동 충전 시 월 지출 한도를 초과하므로 자동 충전이 비활성화되었습니다. 자동 충전을 사용하려면 한도를 높여주세요.";
 const AUTO_RELOAD_DELINQUENT_WARNING_STRING: &str =
-    "Restricted due to billing issue. Update your payment method to purchase add-on credits.";
+    "결제 문제로 인해 제한되었습니다. 추가 크레딧을 구매하려면 결제 수단을 업데이트하세요.";
 const RESTRICTED_BILLING_USAGE_WARNING_STRING: &str =
-    "Auto reload is disabled due to recent failed reload. Please update your payment method and try again.";
+    "최근 충전 실패로 인해 자동 충전이 비활성화되었습니다. 결제 수단을 업데이트하고 다시 시도해 주세요.";
 
-const OVERVIEW_TAB_TEXT: &str = "Overview";
-const USAGE_HISTORY_TAB_TEXT: &str = "Usage History";
+const OVERVIEW_TAB_TEXT: &str = "개요";
+const USAGE_HISTORY_TAB_TEXT: &str = "사용 기록";
 
-const ENTERPRISE_USAGE_CALLOUT_HEADER: &str = "Usage reporting is currently limited";
+const ENTERPRISE_USAGE_CALLOUT_HEADER: &str = "사용량 리포팅이 현재 제한됩니다";
 const ENTERPRISE_USAGE_CALLOUT_BODY_ADMIN_PREFIX: &str =
-    "Enterprise credit usage isn't fully available in this view yet. For the most accurate spend tracking, ";
-const ENTERPRISE_USAGE_CALLOUT_BODY_ADMIN_LINK: &str = "visit the admin panel";
+    "이 뷰에서는 Enterprise 크레딧 사용량을 완전히 확인할 수 없습니다. 정확한 지출 추적을 위해 ";
+const ENTERPRISE_USAGE_CALLOUT_BODY_ADMIN_LINK: &str = "관리자 패널을 방문하세요";
 const ENTERPRISE_USAGE_CALLOUT_BODY_ADMIN_SUFFIX: &str = ".";
 const ENTERPRISE_USAGE_CALLOUT_BODY_NON_ADMIN: &str =
-    "Enterprise credit usage isn't fully available in this view yet. Contact a team admin for detailed usage reporting.";
+    "이 뷰에서는 Enterprise 크레딧 사용량을 완전히 확인할 수 없습니다. 자세한 사용 리포팅은 팀 관리자에게 문의하세요.";
 
-const ADDON_CREDITS_DESCRIPTION: &str = "Add-on credits are purchased in prepaid packages that roll over each billing cycle and expire after one year. The more you purchase, the better the per-credit rate. Once your base plan credits are used, add-on credits will be consumed.";
+const ADDON_CREDITS_DESCRIPTION: &str = "추가 크레딧은 선불 패키지로 구매하며 매 결제 주기마다 이월되고 1년 후 만료됩니다. 많이 구매할수록 크레딧당 단가가 낮아집니다. 기본 플랜 크레딧을 모두 사용하면 추가 크레딧이 차감됩니다.";
 const ADDITIONAL_ADDON_CREDITS_DESCRIPTION_FOR_TEAM: &str =
-    "Purchased add-on credits are shared across your team.";
+    "구매한 추가 크레딧은 팀 전체에서 공유됩니다.";
 
 // Cloud agent trial widget constants.
-const AMBIENT_AGENT_TRIAL_TITLE: &str = "Cloud agent trial";
+const AMBIENT_AGENT_TRIAL_TITLE: &str = "Cloud agent 체험판";
 /// The threshold below which we only show the "Buy more" button (not "New agent").
 use crate::ai::request_usage_model::AMBIENT_AGENT_TRIAL_CREDIT_THRESHOLD;
 
@@ -278,7 +278,7 @@ impl BillingAndUsagePageView {
 
         let overage_limit_modal_view = ctx.add_typed_action_view(|ctx| {
             Modal::new(
-                Some("Overage spending limit".to_string()),
+                Some("초과 지출 한도".to_string()),
                 overage_limit_modal,
                 ctx,
             )
@@ -302,7 +302,7 @@ impl BillingAndUsagePageView {
 
         let addon_credit_modal_view = ctx.add_typed_action_view(|ctx| {
             Modal::new(
-                Some("Monthly spending limit".to_string()),
+                Some("월 지출 한도".to_string()),
                 addon_credit_modal,
                 ctx,
             )
@@ -330,7 +330,7 @@ impl BillingAndUsagePageView {
         });
 
         let load_more_button = ctx.add_typed_action_view(|_ctx| {
-            ActionButton::new("Load more", SecondaryTheme).on_click(|ctx| {
+            ActionButton::new("더 보기", SecondaryTheme).on_click(|ctx| {
                 ctx.dispatch_typed_action(BillingAndUsagePageAction::RenderMoreUsageEntries);
             })
         });
@@ -366,7 +366,7 @@ impl BillingAndUsagePageView {
 
     fn build_page() -> PageType<Self> {
         let categories = vec![Category::new(
-            "Billing and usage",
+            "결제 및 사용량",
             vec![
                 Box::new(PlanWidget::default()),
                 Box::new(UsageWidget::default()),
@@ -426,7 +426,7 @@ impl BillingAndUsagePageView {
             }
             UserWorkspacesEvent::UpdateWorkspaceSettingsRejected(_err) => {
                 self.show_toast(
-                    "Failed to update workspace settings",
+                    "워크스페이스 설정 업데이트에 실패했습니다",
                     ToastFlavor::Error,
                     ctx,
                 );
@@ -439,7 +439,7 @@ impl BillingAndUsagePageView {
             UserWorkspacesEvent::PurchaseAddonCreditsSuccess => {
                 self.purchase_addon_credits_loading = false;
                 self.show_toast(
-                    "Successfully purchased add-on credits",
+                    "추가 크레딧 구매가 완료되었습니다",
                     ToastFlavor::Success,
                     ctx,
                 );
@@ -1141,10 +1141,10 @@ impl UsageWidget {
             .finish();
 
         let credits_text = if credits_remaining == 1 {
-            "1 credit remaining".to_string()
+            "크레딧 1개 남음".to_string()
         } else {
             format!(
-                "{} credits remaining",
+                "크레딧 {}개 남음",
                 credits_remaining.separate_with_commas()
             )
         };
@@ -1167,7 +1167,7 @@ impl UsageWidget {
                     ButtonVariant::Secondary,
                     self.ambient_trial_new_agent_button.clone(),
                 )
-                .with_text_label("New agent".to_string())
+                .with_text_label("새 에이전트".to_string())
                 .with_style(UiComponentStyles {
                     font_color: Some(bg),
                     background: Some(fg.into()),
@@ -1204,7 +1204,7 @@ impl UsageWidget {
                     ButtonVariant::Secondary,
                     self.ambient_trial_buy_more_button.clone(),
                 )
-                .with_text_label("Buy more".to_string())
+                .with_text_label("추가 구매".to_string())
                 .with_style(UiComponentStyles {
                     background: Some(bg.into()),
                     font_size: Some(14.),
@@ -1396,7 +1396,7 @@ impl UsageWidget {
         let spend_limit_text = if let Some(cents) = usage_settings.max_monthly_spend_cents {
             format!("${:.2}", cents as f64 / 100.0)
         } else {
-            "Not set".to_string()
+            "미설정".to_string()
         };
 
         let info_icon = render_info_icon(
@@ -1406,13 +1406,13 @@ impl UsageWidget {
                 on_click_action: None,
                 secondary_text: None,
                 tooltip_override_text: Some(
-                    "Sets the monthly overage spending limit beyond the plan amount".to_string(),
+                    "플랜 금액을 초과하는 월별 초과 지출 한도를 설정합니다".to_string(),
                 ),
             },
         );
 
         let label = Text::new_inline(
-            "Monthly overage spending limit",
+            "월별 초과 지출 한도",
             appearance.ui_font_family(),
             12.,
         )
@@ -1641,7 +1641,7 @@ impl UsageWidget {
         let ui_builder = appearance.ui_builder();
         let theme = appearance.theme();
 
-        let header = Text::new_inline("Add-on credits", appearance.ui_font_family(), 16.)
+        let header = Text::new_inline("추가 크레딧", appearance.ui_font_family(), 16.)
             .with_color(fg.into())
             .with_style(Properties::default().weight(Weight::Bold))
             .finish();
@@ -1697,9 +1697,9 @@ impl UsageWidget {
                     .current_team()
                     .is_some_and(|team| team.billing_metadata.is_on_legacy_paid_plan());
                 let (link_text, suffix) = if is_legacy_paid {
-                    ("Switch to the Build plan", " to purchase add-on credits.")
+                    ("Build 플랜으로 전환", "하여 추가 크레딧을 구매하세요.")
                 } else {
-                    ("Upgrade to the Build plan", " to purchase add-on credits.")
+                    ("Build 플랜으로 업그레이드", "하여 추가 크레딧을 구매하세요.")
                 };
 
                 let text_fragments = vec![
@@ -1739,7 +1739,7 @@ impl UsageWidget {
             // they're on an Enterprise-like plan. For admins, we show them a message to contact their
             // Account Executive.
             (false, false, true) => {
-                let paragraph_text = "Contact your Account Executive for more add-on credits.";
+                let paragraph_text = "추가 크레딧이 필요하면 Account Executive에게 문의하세요.";
                 Some(
                     ui_builder
                         .paragraph(paragraph_text)
@@ -1754,7 +1754,7 @@ impl UsageWidget {
             // Every other case relates to not being a team admin. If you aren't an admin, we show
             // a generic message telling you to talk to them.
             (_, _, false) => {
-                let paragraph_text = "Contact a team admin to purchase add-on credits.";
+                let paragraph_text = "추가 크레딧 구매는 팀 관리자에게 문의하세요.";
                 Some(
                     ui_builder
                         .paragraph(paragraph_text)
@@ -1811,7 +1811,7 @@ impl UsageWidget {
                 on_click_action: None,
                 secondary_text: None,
                 tooltip_override_text: Some(
-                    "Sets the monthly limit spent on add-on credits".to_string(),
+                    "추가 크레딧에 대한 월 지출 한도를 설정합니다".to_string(),
                 ),
             },
         );
@@ -1826,7 +1826,7 @@ impl UsageWidget {
         let monthly_spend_row = Flex::row()
             .with_cross_axis_alignment(CrossAxisAlignment::Center)
             .with_children([
-                ui_builder.span("Monthly spend limit").build().finish(),
+                ui_builder.span("월 지출 한도").build().finish(),
                 Shrinkable::new(1., Align::new(info_icon).left().finish()).finish(),
                 icon_button(
                     appearance,
@@ -1856,14 +1856,14 @@ impl UsageWidget {
                 let cost_dollars = cost_cents as f64 / 100.0;
 
                 let label =
-                    Text::new_inline("Purchased this month", appearance.ui_font_family(), 12.)
+                    Text::new_inline("이번 달 구매", appearance.ui_font_family(), 12.)
                         .with_color(appearance.theme().active_ui_text_color().into())
                         .finish();
 
                 let credits_text = if credits_purchased == 1 {
-                    "1 credit".to_string()
+                    "크레딧 1개".to_string()
                 } else {
-                    format!("{} credits", credits_purchased.separate_with_commas())
+                    format!("크레딧 {}개", credits_purchased.separate_with_commas())
                 };
 
                 let credits_component = Container::new(
@@ -1922,7 +1922,7 @@ impl UsageWidget {
         let auto_reload_amount = selected_option
             .map(|option| option.credits.to_string())
             .filter(|_| auto_reload_enabled)
-            .unwrap_or("your selected".to_string());
+            .unwrap_or("선택한".to_string());
         let auto_reload_switch = ui_builder
             .switch(self.auto_reload_switch.clone())
             .check(auto_reload_enabled);
@@ -1941,15 +1941,14 @@ impl UsageWidget {
         };
 
         let auto_reload_switch = Container::new(render_body_item::<BillingAndUsagePageAction>(
-            "Auto reload".into(),
+            "자동 충전".into(),
             None,
             Default::default(),
             Default::default(),
             appearance,
             auto_reload_switch,
             Some(format!(
-                "When enabled, auto reload will automatically purchase {auto_reload_amount} \
-                credits when your add-on credit balance reaches 100 credits remaining."
+                "활성화 시 추가 크레딧 잔액이 100개 미만이 되면 {auto_reload_amount} 크레딧을 자동으로 구매합니다."
             )),
         ))
         .with_padding_right(-TOGGLE_BUTTON_RIGHT_PADDING)
@@ -2009,9 +2008,9 @@ impl UsageWidget {
         };
 
         let button_text = if purchase_addon_credits_loading {
-            "Buying…".to_string()
+            "구매 중…".to_string()
         } else {
-            "Buy".to_string()
+            "구매".to_string()
         };
 
         let would_exceed_limit = selected_option.is_some_and(|option| {
@@ -2102,7 +2101,7 @@ impl UsageWidget {
                 .finish();
 
             let mut card_content_lower_children = vec![
-                ui_builder.span("One-time purchase").build().finish(),
+                ui_builder.span("일회성 구매").build().finish(),
                 buy_row.finish(),
             ];
 
@@ -2122,13 +2121,13 @@ impl UsageWidget {
             } else if would_exceed_limit {
                 let warning_fragments = vec![
                     FormattedTextFragment::plain_text(
-                        "Reloading would exceed your monthly limit. ",
+                        "충전 시 월 한도를 초과합니다. ",
                     ),
                     FormattedTextFragment::hyperlink_action(
-                        "Increase your limit",
+                        "한도 높이기",
                         BillingAndUsagePageAction::ShowAddOnCreditModal,
                     ),
-                    FormattedTextFragment::plain_text(" to continue."),
+                    FormattedTextFragment::plain_text(" 후 계속하세요."),
                 ];
                 card_content_lower_children
                     .push(self.render_warning_row_with_link(appearance, warning_fragments));
@@ -2185,22 +2184,22 @@ impl UsageWidget {
             if let (Some(count), Some(cost)) = (total_overages_count, total_overages_cost) {
                 if count == 1 {
                     (
-                        "1 credit".to_string(),
+                        "크레딧 1개".to_string(),
                         format!("${:.2}", cost as f64 / 100.0),
                     )
                 } else {
                     (
-                        format!("{} credits", count.separate_with_commas()),
+                        format!("크레딧 {}개", count.separate_with_commas()),
                         format!("${:.2}", cost as f64 / 100.0),
                     )
                 }
             } else {
-                ("0 credits".to_string(), "$0.00".to_string())
+                ("크레딧 0개".to_string(), "$0.00".to_string())
             };
 
         let mut left_side_component =
             Flex::row().with_cross_axis_alignment(CrossAxisAlignment::Center);
-        let label = Text::new_inline("Total overages", appearance.ui_font_family(), 12.)
+        let label = Text::new_inline("총 초과 사용량", appearance.ui_font_family(), 12.)
             .with_color(appearance.theme().active_ui_text_color().into())
             .finish();
 
@@ -2227,7 +2226,7 @@ impl UsageWidget {
         if let Some(period_end) = total_overages_period_end {
             let local_period_end = period_end.with_timezone(&Local);
             let formatted_date = local_period_end.format("%b %d at %-I:%M %p").to_string();
-            let billing_date_text = format!("Usage resets on {formatted_date}");
+            let billing_date_text = format!("사용량 초기화: {formatted_date}");
             left_side_component.add_child(
                 Container::new(
                     Text::new_inline(billing_date_text, appearance.ui_font_family(), 12.)
@@ -2282,8 +2281,8 @@ impl UsageWidget {
                     on_click_action: None,
                     secondary_text: None,
                     tooltip_override_text: match info.is_current_user {
-                        true => Some("Your credit limit is prorated because you joined midway through the billing cycle.".to_string()),
-                        false => Some("This credit limit is prorated because this user joined midway through the billing cycle.".to_string()),
+                        true => Some("결제 주기 도중에 합류하여 크레딧 한도가 일할 계산됩니다.".to_string()),
+                        false => Some("이 사용자는 결제 주기 도중에 합류하여 크레딧 한도가 일할 계산됩니다.".to_string()),
                     },
                 },
             ))
@@ -2304,11 +2303,11 @@ impl UsageWidget {
         }
 
         let request_count_label = if workspace_is_delinquent_due_to_payment_issue {
-            "Restricted due to billing issue".to_string()
+            "결제 문제로 인해 제한됨".to_string()
         } else {
             match divisor {
                 Some(Divisor::Unlimited) => {
-                    format!("{}/Unlimited", used.separate_with_commas())
+                    format!("{}/무제한", used.separate_with_commas())
                 }
                 Some(Divisor::Limit(limit)) => format!(
                     "{}/{}",
@@ -2391,9 +2390,9 @@ impl UsageWidget {
             )
             .finish()
         } else {
-            let header = "Credits";
+            let header = "크레딧";
             let description =
-                format!("This is the {refresh_duration} limit of AI credits for your account.");
+                format!("계정의 {refresh_duration} AI 크레딧 한도입니다.");
 
             let request_usage_description = FormattedTextElement::from_str(
                 description,
@@ -2547,7 +2546,7 @@ impl UsageWidget {
             .with_main_axis_alignment(MainAxisAlignment::Center)
             .with_child(
                 Container::new(
-                    Text::new_inline("Last 30 days".to_string(), appearance.ui_font_family(), 14.)
+                    Text::new_inline("최근 30일".to_string(), appearance.ui_font_family(), 14.)
                         .with_color(blended_colors::text_sub(
                             appearance.theme(),
                             appearance.theme().surface_1(),
@@ -2660,7 +2659,7 @@ impl UsageWidget {
                 )
                 .with_child(
                     Container::new(
-                        Text::new("No usage history", appearance.ui_font_family(), 14.)
+                        Text::new("사용 기록 없음", appearance.ui_font_family(), 14.)
                             .with_color(blended_colors::text_sub(
                                 appearance.theme(),
                                 appearance.theme().surface_1(),
@@ -2672,7 +2671,7 @@ impl UsageWidget {
                 )
                 .with_child(
                     Text::new(
-                        "Kick off an agent task to view usage history here.",
+                        "에이전트 작업을 시작하면 여기서 사용 기록을 확인할 수 있습니다.",
                         appearance.ui_font_family(),
                         14.,
                     )
@@ -2818,7 +2817,7 @@ impl UsageWidget {
             .with_child(
                 appearance
                     .ui_builder()
-                    .paragraph(format!("Resets {formatted_next_refresh_time}"))
+                    .paragraph(format!("초기화: {formatted_next_refresh_time}"))
                     .with_style(UiComponentStyles {
                         font_color: Some(blended_colors::text_sub(
                             appearance.theme(),
@@ -2869,7 +2868,7 @@ impl UsageWidget {
                         Hoverable::new(self.sort_icon_mouse_state.clone(), |mouse_state| {
                             if mouse_state.is_hovered() {
                                 let tooltip =
-                                    appearance.ui_builder().tool_tip("Sort by".to_string());
+                                    appearance.ui_builder().tool_tip("정렬 기준".to_string());
 
                                 button.add_positioned_overlay_child(
                                     tooltip.build().finish(),
@@ -2932,7 +2931,7 @@ impl UsageWidget {
                 .with_child(
                     build_sub_header(
                         appearance,
-                        "Usage",
+                        "사용량",
                         Some(
                             appearance
                                 .theme()
@@ -2984,7 +2983,7 @@ impl UsageWidget {
             };
 
             usage.add_child(self.render_ai_usage_limit_row(
-                "Team total".to_string(),
+                "팀 합계".to_string(),
                 team_total_used,
                 team_divisor,
                 ai_request_usage_model.refresh_duration_to_string(),
@@ -3111,17 +3110,17 @@ impl UsageWidget {
                 if has_admin_permissions {
                     vec![
                         FormattedTextFragment::hyperlink_action(
-                            "Manage billing",
+                            "결제 관리",
                             BillingAndUsagePageAction::GenerateStripeBillingPortalLink {
                                 team_uid: team.uid,
                             },
                         ),
-                        FormattedTextFragment::plain_text(" to regain access to AI features."),
+                        FormattedTextFragment::plain_text("를 통해 AI 기능 접근을 복구하세요."),
                     ]
                 } else {
                     // Non-admin team member - show message to contact admin
                     vec![FormattedTextFragment::plain_text(
-                        "Contact your team admin to resolve billing issues.",
+                        "결제 문제 해결을 위해 팀 관리자에게 문의하세요.",
                     )]
                 }
             } else if team.billing_metadata.can_upgrade_to_higher_tier_plan() {
@@ -3131,39 +3130,39 @@ impl UsageWidget {
                         if team.billing_metadata.is_on_legacy_paid_plan() {
                             vec![
                                 FormattedTextFragment::hyperlink(
-                                    "Switch to the Build plan",
+                                    "Build 플랜으로 전환",
                                     upgrade_url,
                                 ),
                                 FormattedTextFragment::plain_text(
-                                    " for a more flexible pricing model.",
+                                    "하여 더 유연한 요금제를 이용하세요.",
                                 ),
                             ]
                         } else {
                             let mut fragments = vec![FormattedTextFragment::hyperlink(
-                                "Upgrade to the Build plan",
+                                "Build 플랜으로 업그레이드",
                                 upgrade_url,
                             )];
                             if team.billing_metadata.is_byo_api_key_enabled() {
-                                fragments.push(FormattedTextFragment::plain_text(" or "));
+                                fragments.push(FormattedTextFragment::plain_text(" 또는 "));
                                 fragments.push(FormattedTextFragment::hyperlink_action(
-                                    "bring your own key",
+                                    "자체 API 키 사용",
                                     BillingAndUsagePageAction::NavigateToByokSettings,
                                 ));
                             }
                             fragments.push(FormattedTextFragment::plain_text(
-                                " for increased access to AI features.",
+                                "으로 AI 기능 접근을 확대하세요.",
                             ));
                             fragments
                         }
                     } else {
                         let upgrade_text = match team.billing_metadata.customer_type {
-                            CustomerType::Prosumer => "Upgrade to Turbo plan",
-                            CustomerType::Turbo => "Upgrade to Lightspeed plan",
-                            _ => "Upgrade",
+                            CustomerType::Prosumer => "Turbo 플랜으로 업그레이드",
+                            CustomerType::Turbo => "Lightspeed 플랜으로 업그레이드",
+                            _ => "업그레이드",
                         };
                         vec![
                             FormattedTextFragment::hyperlink(upgrade_text, upgrade_url),
-                            FormattedTextFragment::plain_text(" to get more AI usage."),
+                            FormattedTextFragment::plain_text("하여 더 많은 AI 사용량을 확보하세요."),
                         ]
                     }
                 } else {
@@ -3172,33 +3171,33 @@ impl UsageWidget {
             } else if team.billing_metadata.is_on_build_plan() {
                 vec![
                     FormattedTextFragment::hyperlink(
-                        "Upgrade to Max",
+                        "Max로 업그레이드",
                         UserWorkspaces::upgrade_link_for_team(team.uid),
                     ),
-                    FormattedTextFragment::plain_text(" for more AI credits."),
+                    FormattedTextFragment::plain_text("하여 더 많은 AI 크레딧을 확보하세요."),
                 ]
             } else if team.billing_metadata.is_on_build_max_plan() {
                 vec![
                     FormattedTextFragment::hyperlink(
-                        "Switch to Business",
+                        "Business로 전환",
                         UserWorkspaces::upgrade_link_for_team(team.uid),
                     ),
                     FormattedTextFragment::plain_text(
-                        " for security features like SSO and automatically applied zero data retention.",
+                        "하여 SSO, 제로 데이터 보존 자동 적용 등 보안 기능을 이용하세요.",
                     ),
                 ]
             } else if team.billing_metadata.is_on_build_business_plan() {
                 vec![
                     FormattedTextFragment::hyperlink(
-                        "Upgrade to Enterprise",
+                        "Enterprise로 업그레이드",
                         "mailto:sales@warp.dev",
                     ),
-                    FormattedTextFragment::plain_text(" for custom limits and dedicated support."),
+                    FormattedTextFragment::plain_text("하여 맞춤 한도 및 전담 지원을 받으세요."),
                 ]
             } else if !team.billing_metadata.is_usage_based_pricing_toggleable() {
                 vec![
-                    FormattedTextFragment::hyperlink("Contact support", "mailto:support@warp.dev"),
-                    FormattedTextFragment::plain_text(" for more AI usage."),
+                    FormattedTextFragment::hyperlink("고객 지원 문의", "mailto:support@warp.dev"),
+                    FormattedTextFragment::plain_text("하여 더 많은 AI 사용량을 확보하세요."),
                 ]
             } else {
                 vec![]
@@ -3207,18 +3206,18 @@ impl UsageWidget {
             let user_id = auth_state.user_id().unwrap_or_default();
             let upgrade_url = UserWorkspaces::upgrade_link(user_id);
             let mut fragments = vec![FormattedTextFragment::hyperlink(
-                "Upgrade to the Build plan",
+                "Build 플랜으로 업그레이드",
                 upgrade_url,
             )];
             if UserWorkspaces::as_ref(app).is_byo_api_key_enabled() {
-                fragments.push(FormattedTextFragment::plain_text(" or "));
+                fragments.push(FormattedTextFragment::plain_text(" 또는 "));
                 fragments.push(FormattedTextFragment::hyperlink_action(
-                    "bring your own key",
+                    "자체 API 키 사용",
                     BillingAndUsagePageAction::NavigateToByokSettings,
                 ));
             }
             fragments.push(FormattedTextFragment::plain_text(
-                " for more credits and access to more models.",
+                "으로 더 많은 크레딧과 모델에 접근하세요.",
             ));
             fragments
         };
@@ -3394,7 +3393,7 @@ impl PlanWidget {
                 self.ui_state_handles.anonymous_user_sign_up_button.clone(),
             )
             .with_style(button_styles)
-            .with_text_label("Sign up".to_owned())
+            .with_text_label("회원가입".to_owned())
             .build()
             .on_click(move |ctx, _, _| {
                 ctx.dispatch_typed_action(BillingAndUsagePageAction::SignupAnonymousUser);
@@ -3418,7 +3417,7 @@ impl PlanWidget {
                     .with_text_and_icon_label(
                         TextAndIcon::new(
                             TextAndIconAlignment::IconFirst,
-                            "Compare plans",
+                            "플랜 비교",
                             Icon::CoinsStacked.to_warpui_icon(appearance.theme().accent()),
                             MainAxisSize::Min,
                             MainAxisAlignment::Center,
@@ -3457,7 +3456,7 @@ impl PlanWidget {
     }
 
     fn render_plan_header_text(&self, appearance: &Appearance) -> Box<dyn Element> {
-        Text::new_inline("Plan", appearance.ui_font_family(), HEADER_FONT_SIZE)
+        Text::new_inline("플랜", appearance.ui_font_family(), HEADER_FONT_SIZE)
             .with_style(Properties::default().weight(Weight::Bold))
             .with_color(appearance.theme().active_ui_text_color().into())
             .finish()
@@ -3486,7 +3485,7 @@ impl PlanWidget {
                 .with_text_and_icon_label(
                     TextAndIcon::new(
                         TextAndIconAlignment::IconFirst,
-                        "Manage billing",
+                        "결제 관리",
                         Icon::CoinsStacked.to_warpui_icon(appearance.theme().accent()),
                         MainAxisSize::Min,
                         MainAxisAlignment::Center,
@@ -3547,7 +3546,7 @@ impl PlanWidget {
                 .with_text_and_icon_label(
                     TextAndIcon::new(
                         TextAndIconAlignment::IconFirst,
-                        "Open admin panel",
+                        "관리자 패널 열기",
                         Icon::Users.to_warpui_icon(appearance.theme().accent()),
                         MainAxisSize::Min,
                         MainAxisAlignment::Center,
@@ -3588,7 +3587,7 @@ impl PlanWidget {
                 .with_text_and_icon_label(
                     TextAndIcon::new(
                         TextAndIconAlignment::IconFirst,
-                        "Compare plans",
+                        "플랜 비교",
                         Icon::CoinsStacked.to_warpui_icon(appearance.theme().accent()),
                         MainAxisSize::Min,
                         MainAxisAlignment::Center,

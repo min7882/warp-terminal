@@ -54,7 +54,7 @@ impl View for TransferOwnershipConfirmationModal {
 
         let description_text = Text::new(
             format!(
-                "Are you sure you want to transfer team ownership to {}? You will no longer be the owner and will not be able to take any administrative actions for this team.",
+                "{}에게 팀 소유권을 이전하시겠습니까? 이전 후에는 소유자 권한이 사라지며 이 팀의 관리 작업을 수행할 수 없습니다.",
                 email
             ),
             appearance.ui_font_family(),
@@ -75,7 +75,7 @@ impl View for TransferOwnershipConfirmationModal {
                 appearance
                     .ui_builder()
                     .button(ButtonVariant::Secondary, self.cancel_mouse_state.clone())
-                    .with_text_label("Cancel".to_string())
+                    .with_text_label("취소".to_string())
                     .with_style(button_style)
                     .build()
                     .on_click(|ctx, _, _| {
@@ -88,7 +88,7 @@ impl View for TransferOwnershipConfirmationModal {
                     appearance
                         .ui_builder()
                         .button(ButtonVariant::Accent, self.confirm_mouse_state.clone())
-                        .with_text_label("Transfer".to_string())
+                        .with_text_label("이전".to_string())
                         .with_style(button_style)
                         .build()
                         .on_click(|ctx, _, _| {

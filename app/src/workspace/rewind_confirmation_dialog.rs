@@ -107,7 +107,7 @@ impl View for RewindConfirmationDialog {
         let rewind_button_label = Flex::row()
             .with_cross_axis_alignment(CrossAxisAlignment::Center)
             .with_child(
-                Text::new_inline("Rewind", appearance.ui_font_family(), 14.)
+                Text::new_inline("되감기", appearance.ui_font_family(), 14.)
                     .with_color(text_color)
                     .finish(),
             )
@@ -161,7 +161,7 @@ impl View for RewindConfirmationDialog {
                 } else {
                     cancel_text_color
                 };
-                Text::new_inline("Cancel", appearance.ui_font_family(), 14.)
+                Text::new_inline("취소", appearance.ui_font_family(), 14.)
                     .with_color(color.into_solid())
                     .finish()
             })
@@ -188,7 +188,7 @@ impl View for RewindConfirmationDialog {
             )
             .with_child(
                 Text::new_inline(
-                    "Rewinding does not affect files edited manually or via shell commands.",
+                    "되감기는 수동으로 편집했거나 셸 명령으로 변경한 파일에는 영향을 주지 않습니다.",
                     appearance.ui_font_family(),
                     12.,
                 )
@@ -199,9 +199,9 @@ impl View for RewindConfirmationDialog {
 
         let dialog = Container::new(
             Dialog::new(
-                "Rewind".into(),
+                "되감기".into(),
                 Some(
-                    "Are you sure you want to rewind? This will restore your code and conversation to before this point, and cancel any commands the agent is currently running. A copy of the original conversation will be saved in your conversation history."
+                    "계속하시겠습니까? 코드와 대화를 이 시점 이전으로 복원하고, Agent가 실행 중인 모든 명령을 취소합니다. 원본 대화의 사본은 대화 기록에 저장됩니다."
                         .into(),
                 ),
                 UiComponentStyles {

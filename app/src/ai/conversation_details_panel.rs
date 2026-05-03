@@ -294,7 +294,7 @@ impl ConversationDetailsData {
             },
             title: conversation
                 .title()
-                .unwrap_or_else(|| "Conversation".to_string()),
+                .unwrap_or_else(|| "대화".to_string()),
             creator,
             created_at,
             credits: Some(CreditsInfo::LocalConversation(conversation.credits_spent())),
@@ -383,7 +383,7 @@ impl ConversationDetailsData {
                 environment_id: None,
                 conversation_id: None,
             },
-            title: "Cloud agent run".to_string(),
+            title: "클라우드 에이전트 실행".to_string(),
             creator: None,
             created_at: None,
             credits: None,
@@ -468,7 +468,7 @@ pub fn init(app: &mut AppContext) {
     app.register_fixed_bindings([FixedBinding::custom(
         CustomAction::Copy,
         ConversationDetailsPanelAction::CopySelectedText,
-        "Copy",
+        "복사",
         id!(ConversationDetailsPanel::ui_name()) & !id!("IMEOpen"),
     )]);
 }
@@ -511,16 +511,16 @@ impl ConversationDetailsPanel {
 
         #[cfg(not(target_family = "wasm"))]
         let continue_locally_button = ctx.add_typed_action_view(|_| {
-            ActionButton::new("Continue locally", PrimaryTheme)
-                .with_tooltip("Fork this conversation locally")
+            ActionButton::new("로컬에서 계속", PrimaryTheme)
+                .with_tooltip("이 대화를 로컬로 포크")
                 .with_size(ButtonSize::Small)
                 .on_click(|ctx| {
                     ctx.dispatch_typed_action(ConversationDetailsPanelAction::ContinueLocally);
                 })
         });
         let open_in_oz_button = ctx.add_typed_action_view(|_| {
-            ActionButton::new("View in Oz", SecondaryTheme)
-                .with_tooltip("View this run in the Oz web app")
+            ActionButton::new("Oz에서 보기", SecondaryTheme)
+                .with_tooltip("Oz 웹 앱에서 이 실행 보기")
                 .with_size(ButtonSize::Small)
                 .on_click(|ctx| {
                     ctx.dispatch_typed_action(ConversationDetailsPanelAction::OpenInOz);
@@ -624,7 +624,7 @@ impl ConversationDetailsPanel {
 
                 let window_id = ctx.window_id();
                 ToastStack::handle(ctx).update(ctx, |toast_stack, ctx| {
-                    let toast = DismissibleToast::default("Copied branch name".to_string());
+                    let toast = DismissibleToast::default("브랜치 이름 복사됨".to_string());
                     toast_stack.add_ephemeral_toast(toast, window_id, ctx);
                 });
             }
@@ -842,7 +842,7 @@ impl ConversationDetailsPanel {
 
         let created_text = Text::new(
             format!(
-                "Created by {} • {}",
+                "작성자 {} • {}",
                 creator.display_name,
                 format_approx_duration_from_now(created_at)
             ),
@@ -879,7 +879,7 @@ impl ConversationDetailsPanel {
         let ui_font_size = appearance.ui_font_size();
 
         let label_text = Text::new(
-            "Error".to_string(),
+            "오류".to_string(),
             appearance.ui_font_family(),
             ui_font_size,
         )
@@ -919,7 +919,7 @@ impl ConversationDetailsPanel {
 
         // Section header
         let header = Text::new(
-            "Status".to_string(),
+            "상태".to_string(),
             appearance.ui_font_family(),
             ui_font_size,
         )
@@ -984,7 +984,7 @@ impl ConversationDetailsPanel {
         let ui_font_size = appearance.ui_font_size();
 
         let label_text = Text::new(
-            "Harness".to_string(),
+            "하네스".to_string(),
             appearance.ui_font_family(),
             ui_font_size,
         )
@@ -1061,7 +1061,7 @@ impl ConversationDetailsPanel {
         let oz_link = appearance
             .ui_builder()
             .link(
-                "Open in Oz".to_string(),
+                "Oz에서 열기".to_string(),
                 Some(skill_url),
                 None,
                 self.mouse_states.skill_link.clone(),
@@ -1097,7 +1097,7 @@ impl ConversationDetailsPanel {
                 let source_link = appearance
                     .ui_builder()
                     .link(
-                        "Open in GitHub".to_string(),
+                        "GitHub에서 열기".to_string(),
                         Some(github_url),
                         None,
                         self.mouse_states.skill_source_link.clone(),
@@ -1118,7 +1118,7 @@ impl ConversationDetailsPanel {
         if trimmed.is_empty() {
             return None;
         }
-        Some(self.render_simple_field("Initial query", trimmed, appearance))
+        Some(self.render_simple_field("초기 쿼리", trimmed, appearance))
     }
 
     fn render_artifacts_section(&self, appearance: &Appearance) -> Option<Box<dyn Element>> {
@@ -1129,7 +1129,7 @@ impl ConversationDetailsPanel {
         let ui_font_size = appearance.ui_font_size();
 
         let label_text = Text::new(
-            "Artifacts".to_string(),
+            "아티팩트".to_string(),
             appearance.ui_font_family(),
             ui_font_size,
         )
@@ -1168,7 +1168,7 @@ impl ConversationDetailsPanel {
         let ui_font_size = appearance.ui_font_size();
 
         let header_text = Text::new(
-            "Environment setup commands".to_string(),
+            "환경 설정 명령".to_string(),
             appearance.ui_font_family(),
             ui_font_size,
         )
@@ -1233,7 +1233,7 @@ impl ConversationDetailsPanel {
 
         // Section header
         let header = Text::new(
-            "Environment details".to_string(),
+            "환경 상세정보".to_string(),
             appearance.ui_font_family(),
             ui_font_size,
         )
@@ -1268,7 +1268,7 @@ impl ConversationDetailsPanel {
             };
 
         let name_text = Text::new(
-            format!("Name: {environment_name}"),
+            format!("이름: {environment_name}"),
             appearance.ui_font_family(),
             ui_font_size,
         )
@@ -1295,7 +1295,7 @@ impl ConversationDetailsPanel {
 
         section.add_child(
             Container::new(render_copyable_field(
-                "Image",
+                "이미지",
                 &docker_image,
                 CopyButtonKind::DockerImage,
                 ConversationDetailsPanelAction::CopyDockerImage,
@@ -1389,7 +1389,7 @@ impl ConversationDetailsPanel {
         let theme = appearance.theme();
 
         let label_text = Text::new(
-            "Credits used".to_string(),
+            "크레딧 사용량".to_string(),
             appearance.ui_font_family(),
             appearance.ui_font_size(),
         )
@@ -1404,9 +1404,9 @@ impl ConversationDetailsPanel {
         );
 
         let inference_row = self.render_cost_sub_row(
-            "Inference",
+            "추론",
             inference,
-            "Credits spent on AI model requests",
+            "AI 모델 요청에 사용된 크레딧",
             self.mouse_states.inference_info_tooltip.clone(),
             appearance,
         );
@@ -1417,9 +1417,9 @@ impl ConversationDetailsPanel {
         );
 
         let compute_row = self.render_cost_sub_row(
-            "Compute",
+            "컴퓨팅",
             compute,
-            "Credits spent on sandbox compute time",
+            "샌드박스 컴퓨팅 시간에 사용된 크레딧",
             self.mouse_states.compute_info_tooltip.clone(),
             appearance,
         );
@@ -1679,7 +1679,7 @@ impl View for ConversationDetailsPanel {
                 if let Some(directory) = directory {
                     content.add_child(
                         Container::new(self.render_field_with_copy(
-                            "Directory",
+                            "디렉터리",
                             directory,
                             ConversationDetailsPanelAction::CopyDirectory,
                             CopyButtonKind::Directory,
@@ -1694,7 +1694,7 @@ impl View for ConversationDetailsPanel {
                 if let Some(id) = conversation_id {
                     content.add_child(
                         Container::new(self.render_field_with_copy(
-                            "Conversation ID",
+                            "대화 ID",
                             id,
                             ConversationDetailsPanelAction::CopyConversationId,
                             CopyButtonKind::ConversationId,
@@ -1712,7 +1712,7 @@ impl View for ConversationDetailsPanel {
                 if let Some(directory) = directory {
                     content.add_child(
                         Container::new(self.render_field_with_copy(
-                            "Directory",
+                            "디렉터리",
                             directory,
                             ConversationDetailsPanelAction::CopyDirectory,
                             CopyButtonKind::Directory,
@@ -1726,7 +1726,7 @@ impl View for ConversationDetailsPanel {
                 if let Some(task_id) = task_id {
                     content.add_child(
                         Container::new(self.render_field_with_copy(
-                            "Run ID",
+                            "실행 ID",
                             &task_id.to_string(),
                             ConversationDetailsPanelAction::CopyRunId,
                             CopyButtonKind::RunId,
@@ -1754,7 +1754,7 @@ impl View for ConversationDetailsPanel {
                 let formatted = format!("{credits:.1}");
                 content.add_child(
                     Container::new(self.render_simple_field(
-                        "Credits used",
+                        "크레딧 사용량",
                         &formatted,
                         appearance,
                     ))
@@ -1768,16 +1768,16 @@ impl View for ConversationDetailsPanel {
         if let Some(duration) = self.data.run_time {
             let formatted = human_readable_precise_duration(duration);
             content.add_child(
-                Container::new(self.render_simple_field("Run time", &formatted, appearance))
+                Container::new(self.render_simple_field("실행 시간", &formatted, appearance))
                     .with_margin_bottom(FIELD_SPACING)
                     .finish(),
             );
         }
 
         if let Some(created_at) = self.data.created_at {
-            let formatted = created_at.format("%I:%M %p on %-m/%-d/%Y").to_string();
+            let formatted = created_at.format("%-Y년 %-m월 %-d일 %H:%M").to_string();
             content.add_child(
-                Container::new(self.render_simple_field("Created on", &formatted, appearance))
+                Container::new(self.render_simple_field("생성 일시", &formatted, appearance))
                     .with_margin_bottom(FIELD_SPACING)
                     .finish(),
             );

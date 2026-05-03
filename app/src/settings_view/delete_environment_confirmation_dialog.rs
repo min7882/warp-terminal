@@ -35,13 +35,13 @@ pub struct DeleteEnvironmentConfirmationDialog {
 impl DeleteEnvironmentConfirmationDialog {
     pub fn new(ctx: &mut ViewContext<Self>) -> Self {
         let cancel_button = ctx.add_typed_action_view(|_| {
-            ActionButton::new("Cancel", NakedTheme).on_click(|ctx| {
+            ActionButton::new("취소", NakedTheme).on_click(|ctx| {
                 ctx.dispatch_typed_action(DeleteEnvironmentConfirmationDialogAction::Cancel);
             })
         });
 
         let confirm_button = ctx.add_typed_action_view(|_| {
-            ActionButton::new("Delete environment", DangerPrimaryTheme).on_click(|ctx| {
+            ActionButton::new("환경 삭제", DangerPrimaryTheme).on_click(|ctx| {
                 ctx.dispatch_typed_action(DeleteEnvironmentConfirmationDialogAction::Confirm);
             })
         });
@@ -85,12 +85,12 @@ impl View for DeleteEnvironmentConfirmationDialog {
         let appearance = Appearance::as_ref(app);
 
         let description = format!(
-            "Are you sure you want to remove the {} environment?",
+            "{} 환경을 삭제하시겠습니까?",
             self.env_name
         );
 
         let dialog = Dialog::new(
-            "Delete environment?".to_string(),
+            "환경 삭제".to_string(),
             Some(description),
             dialog_styles(appearance),
         )
