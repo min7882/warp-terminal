@@ -624,6 +624,7 @@ default = [
     "skip_firebase_anonymous_user",
     "settings_file",
     "ime_marked_text",
+    "solo_user_byok",
 ]
 # Enable this feature to automatically perform heap profiling.  NOTE: This will
 # substantially slow down program execution.
