@@ -73,38 +73,36 @@ use warpui::fonts::Weight;
 
 const FONT_SIZE: f32 = 12.;
 
-const SAFE_MODE_TITLE: &str = "Secret redaction";
+const SAFE_MODE_TITLE: &str = "시크릿 리댁션";
 static SAFE_MODE_DESCRIPTION: LazyLock<&'static str> = LazyLock::new(|| {
-    "When this setting is enabled, Warp will scan blocks, the contents of \
-        Warp Drive objects, and Oz prompts for potential sensitive \
-        information and prevent saving or sending this data to any \
-        servers. You can customize this list via regexes."
+    "활성화 시, Warp는 블록·Warp Drive 객체 내용·Oz 프롬프트에서 민감 정보를 \
+        스캔하여 서버로의 저장 및 전송을 차단합니다. \
+        regex로 목록을 직접 정의할 수 있습니다."
 });
-const USER_SECRET_REGEX_TITLE: &str = "Custom secret redaction";
+const USER_SECRET_REGEX_TITLE: &str = "커스텀 시크릿 리댁션";
 const USER_SECRET_REGEX_DESCRIPTION: &str =
-    "Use regex to define additional secrets or data you'd like to redact. This will take effect \
-    when the next command runs. You can use the inline (?i) flag as a prefix to your regex \
-    to make it case-insensitive.";
+    "regex로 추가 시크릿 또는 리댁션 대상 데이터를 정의합니다. 다음 명령 실행 시 적용됩니다. \
+    regex 앞에 인라인 (?i) 플래그를 붙이면 대소문자를 구분하지 않습니다.";
 const TELEMETRY_DESCRIPTION_OLD: &str =
-    "App analytics help us make the product better for you. We only collect \
-    app usage metadata, never console input or output.";
-const TELEMETRY_TITLE: &str = "Help improve Warp";
+    "앱 분석 데이터는 제품 개선에 활용됩니다. 앱 사용 메타데이터만 수집하며 \
+    콘솔 입출력은 수집하지 않습니다.";
+const TELEMETRY_TITLE: &str = "Warp 개선 참여";
 const TELEMETRY_DESCRIPTION: &str =
-    "App analytics help us make the product better for you. We may collect \
-    certain console interactions to improve Warp's AI capabilities.";
+    "앱 분석 데이터는 제품 개선에 활용됩니다. Warp AI 기능 향상을 위해 \
+    일부 콘솔 상호작용을 수집할 수 있습니다.";
 const TELEMETRY_FREE_TIER_NOTE: &str =
-    "On the free tier, analytics must be enabled to use AI features.";
+    "무료 플랜에서는 AI 기능 사용을 위해 분석 데이터 수집을 활성화해야 합니다.";
 const TELEMETRY_DOCS_URL: &str =
     "https://docs.warp.dev/support-and-community/privacy-and-security/privacy#what-telemetry-data-does-warp-collect-and-why";
 
-const DATA_MANAGEMENT_TITLE: &str = "Manage your data";
+const DATA_MANAGEMENT_TITLE: &str = "데이터 관리";
 const DATA_MANAGEMENT_DESCRIPTION: &str =
-    "At any time, you may choose to delete your Warp account permanently. \
-    You will no longer be able to use Warp.";
-const DATA_MANAGEMENT_LINK_TEXT: &str = "Visit the data management page";
+    "언제든지 Warp 계정을 영구 삭제할 수 있습니다. \
+    삭제 후에는 Warp를 더 이상 사용할 수 없습니다.";
+const DATA_MANAGEMENT_LINK_TEXT: &str = "데이터 관리 페이지로 이동";
 
-const PRIVACY_POLICY_TITLE: &str = "Privacy policy";
-const PRIVACY_POLICY_LINK_TEXT: &str = "Read Warp's privacy policy";
+const PRIVACY_POLICY_TITLE: &str = "개인정보 처리방침";
+const PRIVACY_POLICY_LINK_TEXT: &str = "Warp 개인정보 처리방침 보기";
 
 pub fn data_management_url(custom_token: Option<&str>) -> String {
     match custom_token {
@@ -168,7 +166,7 @@ impl PrivacyPageView {
         });
 
         let add_regex_modal_view = ctx.add_typed_action_view(|ctx| {
-            Modal::new(Some("Add regex pattern".to_string()), add_regex_body, ctx)
+            Modal::new(Some("Regex 패턴 추가".to_string()), add_regex_body, ctx)
                 .with_modal_style(UiComponentStyles {
                     width: Some(600.),
                     height: Some(400.),
@@ -772,7 +770,7 @@ impl SecretRedactionWidget {
             .count();
 
         let personal_tab = self.render_tab(
-            "Personal".to_string(),
+            "개인".to_string(),
             personal_count,
             SecretRedactionTab::Personal,
             active_tab == SecretRedactionTab::Personal,
@@ -783,7 +781,7 @@ impl SecretRedactionWidget {
         let is_enterprise_tab_active = active_tab == SecretRedactionTab::Enterprise;
 
         let enterprise_tab = self.render_tab(
-            "Enterprise".to_string(),
+            "엔터프라이즈".to_string(),
             enterprise_count,
             SecretRedactionTab::Enterprise,
             is_enterprise_tab_active,
@@ -799,7 +797,7 @@ impl SecretRedactionWidget {
         if is_enterprise_tab_active {
             row.add_child(Shrinkable::new(1., Empty::new().finish()).finish());
             row.add_child(self.render_info(
-                "Enterprise secret redaction cannot be modified.".to_string(),
+                "엔터프라이즈 시크릿 리댁션은 수정할 수 없습니다.".to_string(),
                 appearance,
             ));
         }
@@ -918,7 +916,7 @@ impl SecretRedactionWidget {
 
         if enterprise_regex_list.is_empty() {
             return ui_builder
-                .paragraph("No enterprise regexes have been configured by your organization.")
+                .paragraph("조직에서 설정한 엔터프라이즈 regex가 없습니다.")
                 .with_style(UiComponentStyles {
                     font_color: Some(description_text_color),
                     ..Default::default()
@@ -1018,7 +1016,7 @@ impl SecretRedactionWidget {
                         .with_main_axis_alignment(MainAxisAlignment::SpaceBetween)
                         .with_cross_axis_alignment(CrossAxisAlignment::Center)
                         .with_child(
-                            self.render_section_title("Recommended".to_string(), appearance),
+                            self.render_section_title("추천".to_string(), appearance),
                         )
                         .with_child(
                             Container::new(
@@ -1028,7 +1026,7 @@ impl SecretRedactionWidget {
                                         self.add_all_button_mouse_state.clone(),
                                     )
                                     .with_text_and_icon_label(Self::add_button(
-                                        "Add all", appearance,
+                                        "모두 추가", appearance,
                                     ))
                                     .with_style(Self::add_button_style())
                                     .build()
@@ -1194,7 +1192,7 @@ impl SettingsWidget for SecretRedactionWidget {
                     Container::new({
                         if is_enterprise_enabled {
                             self.render_info(
-                                "Enabled by your organization.".to_string(),
+                                "조직에서 활성화한 설정입니다.".to_string(),
                                 appearance,
                             )
                         } else {
@@ -1247,7 +1245,7 @@ impl SettingsWidget for SecretRedactionWidget {
 
             // Create the label with local-only icon if needed
             let label_with_icon = super::settings_page::render_dropdown_item_label(
-                "Secret visual redaction mode".to_string(),
+                "시크릿 시각적 리댁션 모드".to_string(),
                 None,
                 local_only_icon_state,
                 None,
@@ -1261,7 +1259,7 @@ impl SettingsWidget for SecretRedactionWidget {
                     Container::new(
                         ui_builder
                             .paragraph(
-                                "Choose how secrets are visually presented in the block list while keeping them searchable. This setting only affects what you see in the block list.",
+                                "블록 목록에서 시크릿을 시각적으로 표시하는 방식을 선택합니다. 검색 가능성은 유지됩니다. 이 설정은 블록 목록의 표시에만 영향을 미칩니다.",
                             )
                             .with_style(UiComponentStyles {
                                 font_color: Some(description_text_color),
@@ -1332,7 +1330,7 @@ impl SettingsWidget for SecretRedactionWidget {
                                 ButtonVariant::Secondary,
                                 self.add_regex_button_mouse_state.clone(),
                             )
-                            .with_text_and_icon_label(Self::add_button("Add regex", appearance))
+                            .with_text_and_icon_label(Self::add_button("Regex 추가", appearance))
                             .with_style(Self::add_button_style())
                             .build()
                             .on_click(move |ctx, _, _| {
@@ -1410,7 +1408,7 @@ impl AppAnalyticsWidget {
             let mut stack = Stack::new().with_child(badge);
             if is_hovered {
                 let tooltip = ui_builder.tool_tip(
-                    "Your administrator has enabled zero data retention for your team. User generated content will never be collected."
+                    "관리자가 팀의 제로 데이터 보존(ZDR)을 활성화했습니다. 사용자 생성 콘텐츠는 수집되지 않습니다."
                         .to_string(),
                 );
                 stack.add_positioned_child(
@@ -1521,7 +1519,7 @@ impl SettingsWidget for AppAnalyticsWidget {
         } else {
             switch
                 .with_tooltip(TooltipConfig {
-                    text: "This setting is managed by your organization.".to_string(),
+                    text: "이 설정은 조직에서 관리합니다.".to_string(),
                     styles: ui_builder.default_tool_tip_styles(),
                 })
                 .disable()
@@ -1580,7 +1578,7 @@ impl SettingsWidget for AppAnalyticsWidget {
             Align::new(
                 ui_builder
                     .link(
-                        "Read more about Warp's use of data".into(),
+                        "Warp의 데이터 사용 방침 더 알아보기".into(),
                         Some(TELEMETRY_DOCS_URL.into()),
                         None,
                         self.docs_link_mouse_state.clone(),
@@ -1630,7 +1628,7 @@ impl SettingsWidget for CrashReportsWidget {
         let privacy_settings = PrivacySettings::as_ref(app);
         Flex::column()
             .with_child(render_body_item::<PrivacyPageAction>(
-                "Send crash reports".into(),
+                "크래시 리포트 전송".into(),
                 None,
                 // Crash report state is always synced to cloud, so no need to show local only icon.
                 LocalOnlyIconState::Hidden,
@@ -1649,7 +1647,7 @@ impl SettingsWidget for CrashReportsWidget {
             .with_child(
                 ui_builder
                     .paragraph(
-                        "Crash reports assist with debugging and stability improvements."
+                        "크래시 리포트는 디버깅 및 안정성 개선에 활용됩니다."
                             .to_owned(),
                     )
                     .with_style(UiComponentStyles {
@@ -1734,7 +1732,7 @@ impl SettingsWidget for CloudConversationStorageWidget {
         } else {
             switch
                 .with_tooltip(TooltipConfig {
-                    text: "This setting is managed by your organization.".to_string(),
+                    text: "이 설정은 조직에서 관리합니다.".to_string(),
                     styles: ui_builder.default_tool_tip_styles(),
                 })
                 .disable()
@@ -1744,7 +1742,7 @@ impl SettingsWidget for CloudConversationStorageWidget {
 
         Flex::column()
             .with_child(render_body_item::<PrivacyPageAction>(
-                "Store AI conversations in the cloud".into(),
+                "AI 대화 클라우드 저장".into(),
                 None,
                 LocalOnlyIconState::Hidden,
                 toggle_state,
@@ -1756,13 +1754,11 @@ impl SettingsWidget for CloudConversationStorageWidget {
                 ui_builder
                     .paragraph(
                         if is_checked {
-                            "Agent conversations can be shared with others and are retained \
-                            when you log in on different devices. This data is only stored \
-                            for product functionality, and Warp will not use it for analytics."
+                            "에이전트 대화를 다른 사용자와 공유하거나 다른 기기에서 로그인 시 유지됩니다. \
+                            이 데이터는 제품 기능 제공 목적으로만 저장되며 분석에는 사용되지 않습니다."
                         } else {
-                            "Agent conversations are only stored locally on your machine, are \
-                            lost upon logout, and cannot be shared. Note: conversation data \
-                            for ambient agents are still stored in the cloud."
+                            "에이전트 대화는 로컬에만 저장되며 로그아웃 시 삭제되고 공유할 수 없습니다. \
+                            단, 앰비언트 에이전트 대화 데이터는 클라우드에 저장됩니다."
                         }
                         .to_owned(),
                     )
@@ -1808,7 +1804,7 @@ impl SettingsWidget for NetworkLogWidget {
         let ui_builder = appearance.ui_builder();
         Flex::column()
             .with_child(render_body_item::<PrivacyPageAction>(
-                "Network log console".into(),
+                "네트워크 로그 콘솔".into(),
                 None,
                 // Not rendering a setting, so no need to show local only icon state.
                 LocalOnlyIconState::Hidden,
@@ -1820,9 +1816,8 @@ impl SettingsWidget for NetworkLogWidget {
             .with_child(
                 ui_builder
                     .paragraph(
-                        "We've built a native console that allows you to view all communications \
-                        from Warp to external servers to ensure you feel comfortable that your \
-                        work is always kept safe."
+                        "Warp가 외부 서버와 주고받는 모든 통신을 확인할 수 있는 네이티브 콘솔입니다. \
+                        작업 데이터가 안전하게 보호되고 있음을 직접 확인할 수 있습니다."
                             .to_owned(),
                     )
                     .with_style(UiComponentStyles {
@@ -1846,7 +1841,7 @@ impl SettingsWidget for NetworkLogWidget {
                 Align::new(
                     ui_builder
                         .link(
-                            "View network logging".to_owned(),
+                            "네트워크 로그 보기".to_owned(),
                             None,
                             Some(Box::new(|ctx| {
                                 ctx.dispatch_typed_action(PrivacyPageAction::LaunchNetworkLogging);
