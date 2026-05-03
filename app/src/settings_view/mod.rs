@@ -230,20 +230,28 @@ use std::fmt::{self, Display};
 impl Display for SettingsSection {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
-            SettingsSection::BillingAndUsage => write!(f, "Billing and usage"),
-            SettingsSection::Keybindings => write!(f, "Keyboard shortcuts"),
-            SettingsSection::SharedBlocks => write!(f, "Shared blocks"),
-            SettingsSection::MCPServers => write!(f, "MCP Servers"),
+            SettingsSection::About => write!(f, "정보"),
+            SettingsSection::Account => write!(f, "계정"),
+            SettingsSection::BillingAndUsage => write!(f, "결제 및 사용량"),
+            SettingsSection::Keybindings => write!(f, "키보드 단축키"),
+            SettingsSection::SharedBlocks => write!(f, "공유 블록"),
+            SettingsSection::MCPServers => write!(f, "MCP 서버"),
             SettingsSection::WarpDrive => write!(f, "Warp Drive"),
             SettingsSection::WarpAgent => write!(f, "Warp Agent"),
-            SettingsSection::AgentProfiles => write!(f, "Profiles"),
-            SettingsSection::AgentMCPServers => write!(f, "MCP servers"),
-            SettingsSection::Knowledge => write!(f, "Knowledge"),
-            SettingsSection::ThirdPartyCLIAgents => write!(f, "Third party CLI agents"),
-            SettingsSection::CodeIndexing => write!(f, "Indexing and projects"),
-            SettingsSection::EditorAndCodeReview => write!(f, "Editor and Code Review"),
-            SettingsSection::CloudEnvironments => write!(f, "Environments"),
-            SettingsSection::OzCloudAPIKeys => write!(f, "Oz Cloud API Keys"),
+            SettingsSection::AgentProfiles => write!(f, "프로필"),
+            SettingsSection::AgentMCPServers => write!(f, "MCP 서버"),
+            SettingsSection::Knowledge => write!(f, "지식 베이스"),
+            SettingsSection::ThirdPartyCLIAgents => write!(f, "서드파티 CLI 에이전트"),
+            SettingsSection::CodeIndexing => write!(f, "인덱싱 및 프로젝트"),
+            SettingsSection::EditorAndCodeReview => write!(f, "편집기 및 코드 리뷰"),
+            SettingsSection::CloudEnvironments => write!(f, "환경"),
+            SettingsSection::OzCloudAPIKeys => write!(f, "Oz Cloud API 키"),
+            SettingsSection::Teams => write!(f, "팀"),
+            SettingsSection::Appearance => write!(f, "외관"),
+            SettingsSection::Features => write!(f, "기능"),
+            SettingsSection::Referrals => write!(f, "추천"),
+            SettingsSection::Privacy => write!(f, "개인정보"),
+            SettingsSection::Warpify => write!(f, "Warpify"),
             _ => write!(f, "{self:?}"),
         }
     }
@@ -1185,19 +1193,19 @@ impl SettingsView {
         let mut nav_items = vec![
             SettingsNavItem::Page(SettingsSection::Account),
             SettingsNavItem::Umbrella(SettingsUmbrella::new(
-                "Agents",
+                "에이전트",
                 SettingsSection::ai_subpages().to_vec(),
             )),
             SettingsNavItem::Page(SettingsSection::BillingAndUsage),
             SettingsNavItem::Umbrella(SettingsUmbrella::new(
-                "Code",
+                "코드",
                 vec![
                     SettingsSection::CodeIndexing,
                     SettingsSection::EditorAndCodeReview,
                 ],
             )),
             SettingsNavItem::Umbrella(SettingsUmbrella::new(
-                "Cloud platform",
+                "클라우드 플랫폼",
                 vec![
                     SettingsSection::CloudEnvironments,
                     SettingsSection::OzCloudAPIKeys,
