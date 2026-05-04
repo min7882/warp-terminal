@@ -43,16 +43,16 @@ Write-Host ""
 
 # ── 1. 빌드 결과물 확인 ──────────────────────────────────────────────
 Write-Step "빌드 결과물 확인..."
-if (-not (Test-Path "$ReleaseDir\warp.exe")) {
-    Write-Fail "warp.exe 없음. 먼저 'cargo build --release --package warp' 실행 필요`n  경로: $ReleaseDir\warp.exe"
+if (-not (Test-Path "$ReleaseDir\stable.exe")) {
+    Write-Fail "stable.exe 없음. 먼저 'cargo build --release --bin stable' 실행 필요`n  경로: $ReleaseDir\stable.exe"
 }
-Write-Ok "warp.exe 확인"
+Write-Ok "stable.exe 확인"
 
 # ── 2. installer 폴더로 파일 복사 ────────────────────────────────────
 Write-Step "런타임 파일 복사..."
 
 $CopyMap = @{
-    "$ReleaseDir\warp.exe"              = "$InstallerDir\warp.exe"
+    "$ReleaseDir\stable.exe"            = "$InstallerDir\warp.exe"
     "$ReleaseDir\conpty.dll"            = "$InstallerDir\conpty.dll"
     "$ReleaseDir\dxcompiler.dll"        = "$InstallerDir\dxcompiler.dll"
     "$ReleaseDir\dxil.dll"              = "$InstallerDir\dxil.dll"
