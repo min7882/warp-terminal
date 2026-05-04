@@ -55,3 +55,6 @@ desired_behavior.md
 
 # Don't include the python cache for bundled skills.
 __pycache__/
+rustup-init.exe
+replace-warp.ps1
+.claude/scheduled_tasks.lock

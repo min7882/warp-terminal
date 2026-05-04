@@ -146,8 +146,8 @@ impl MCPServersSettingsPageView {
         ctx: &mut ViewContext<Self>,
     ) {
         let message = match server_name {
-            Some(name) => format!("Successfully logged out of {name} MCP server"),
-            None => "Successfully logged out of MCP server".to_string(),
+            Some(name) => format!("{name} MCP 서버에서 로그아웃되었습니다"),
+            None => "MCP 서버에서 로그아웃되었습니다".to_string(),
         };
         match item_id {
             ServerCardItemId::TemplatableMCP(_) => {
@@ -314,7 +314,7 @@ impl MCPServersSettingsPageView {
                 "Ignoring MCP deeplink autoinstall for '{autoinstall_param}': installation modal already open"
             );
             self.add_error_toast(
-                "Finish the current MCP install before opening another install link.".to_string(),
+                "다른 설치 링크를 열기 전에 현재 MCP 설치를 완료하세요.".to_string(),
                 ctx,
             );
             return;
@@ -329,7 +329,7 @@ impl MCPServersSettingsPageView {
             log::warn!(
                 "Unrecognized autoinstall value '{autoinstall_param}': no matching gallery item found"
             );
-            self.add_error_toast(format!("Unknown MCP server '{autoinstall_param}'"), ctx);
+            self.add_error_toast(format!("알 수 없는 MCP 서버 '{autoinstall_param}'"), ctx);
             return;
         };
 
@@ -357,7 +357,7 @@ impl MCPServersSettingsPageView {
             // gallery entry cannot be turned into a valid template. Surface the
             // failure to the user rather than silently returning.
             self.add_error_toast(
-                format!("MCP server '{gallery_title}' cannot be installed from this link."),
+                format!("이 링크에서 MCP 서버 '{gallery_title}'를 설치할 수 없습니다."),
                 ctx,
             );
             return;

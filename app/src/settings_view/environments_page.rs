@@ -81,8 +81,8 @@ use {
     warp_graphql::queries::user_github_info::UserGithubInfoResult,
 };
 
-const PAGE_TITLE_TEXT: &str = "Environments";
-const PAGE_DESCRIPTION_TEXT: &str = "Environments define where your ambient agents run. Set one up in minutes via GitHub (recommended), Warp-assisted setup, or manual configuration.";
+const PAGE_TITLE_TEXT: &str = "환경";
+const PAGE_DESCRIPTION_TEXT: &str = "환경은 앰비언트 에이전트가 실행되는 곳을 정의합니다. GitHub(권장), Warp 보조 설정, 또는 수동 구성으로 몇 분 안에 설정할 수 있습니다.";
 const CARD_BORDER_WIDTH: f32 = 1.;
 const CARD_PADDING: f32 = 16.;
 const CARD_SPACING: f32 = 12.;
@@ -190,16 +190,16 @@ impl EnvironmentDisplayData {
     fn format_timestamp_text(&self) -> String {
         let last_edited_part = self.last_edited_ts.map(|ts| {
             format!(
-                "Last edited: {}",
+                "마지막 편집: {}",
                 format_approx_duration_from_now_utc(ts.utc())
             )
         });
         let last_used_part = match self.last_used_ts {
             Some(ts) => format!(
-                "Last used: {}",
+                "마지막 사용: {}",
                 format_approx_duration_from_now_utc(ts.utc())
             ),
-            None => "Last used: never".to_string(),
+            None => "마지막 사용: 없음".to_string(),
         };
         match last_edited_part {
             Some(edited) => format!("{} · {}", edited, last_used_part),
@@ -372,7 +372,7 @@ impl EnvironmentsPageView {
         });
 
         // Create search editor for list page
-        let search_editor = Self::create_single_line_editor("Search environments...", ctx);
+        let search_editor = Self::create_single_line_editor("환경 검색...", ctx);
         ctx.subscribe_to_view(&search_editor, |me, _, event, ctx| match event {
             crate::editor::Event::Edited(_) => {
                 me.search_query = me.search_editor.as_ref(ctx).buffer_text(ctx);
@@ -635,7 +635,7 @@ impl EnvironmentsPageView {
 
             if should_handle {
                 self.pending_save_env_id = None;
-                self.show_success_toast("Successfully updated environment".to_string(), ctx);
+                self.show_success_toast("환경이 업데이트되었습니다".to_string(), ctx);
 
                 // No need to force a global cloud-object refresh here: on update success the
                 // sync pipeline updates this environment's `revision_ts` (used for "Last edited")
@@ -653,7 +653,7 @@ impl EnvironmentsPageView {
                 if let Some(result_client_id) = &result.client_id {
                     if *result_client_id == pending_client_id {
                         self.show_success_toast(
-                            "Successfully created environment".to_string(),
+                            "환경이 생성되었습니다".to_string(),
                             ctx,
                         );
                     }
@@ -670,7 +670,7 @@ impl EnvironmentsPageView {
                 if let Some(server_id) = &result.server_id {
                     if server_id.uid() == pending_env_id.uid() {
                         self.show_success_toast(
-                            "Environment deleted successfully".to_string(),
+                            "환경이 삭제되었습니다".to_string(),
                             ctx,
                         );
                     }
@@ -693,9 +693,9 @@ impl EnvironmentsPageView {
             self.pending_share_server_id = None;
 
             if matches!(result.success_type, OperationSuccessType::Success) {
-                self.show_success_toast("Successfully shared environment".to_string(), ctx);
+                self.show_success_toast("환경이 팀과 공유되었습니다".to_string(), ctx);
             } else {
-                self.show_error_toast("Failed to share environment with team".to_string(), ctx);
+                self.show_error_toast("팀과 환경 공유에 실패했습니다".to_string(), ctx);
             }
 
             ctx.notify();
@@ -765,7 +765,7 @@ impl EnvironmentsPageView {
 
                 let Some(owner) = owner else {
                     self.show_error_toast(
-                        "Unable to create environment: not logged in.".to_string(),
+                        "환경을 생성할 수 없습니다: 로그인되지 않았습니다.".to_string(),
                         ctx,
                     );
                     return;
@@ -792,7 +792,7 @@ impl EnvironmentsPageView {
                 let Some(existing_env) = CloudAmbientAgentEnvironment::get_by_id(env_id, ctx)
                 else {
                     self.show_error_toast(
-                        "Unable to save: environment no longer exists.".to_string(),
+                        "저장할 수 없습니다: 환경이 더 이상 존재하지 않습니다.".to_string(),
                         ctx,
                     );
                     return;
@@ -961,7 +961,7 @@ impl TypedActionView for EnvironmentsPageView {
             EnvironmentsPageAction::ShareToTeam(env_id) => {
                 let Some(team_uid) = UserWorkspaces::as_ref(ctx).current_team_uid() else {
                     self.show_error_toast(
-                        "Unable to share environment: you are not currently on a team.".to_string(),
+                        "환경을 공유할 수 없습니다: 현재 팀에 속해 있지 않습니다.".to_string(),
                         ctx,
                     );
                     return;
@@ -969,7 +969,7 @@ impl TypedActionView for EnvironmentsPageView {
 
                 let SyncId::ServerId(server_id) = *env_id else {
                     self.show_error_toast(
-                        "Unable to share environment: environment is not yet synced.".to_string(),
+                        "환경을 공유할 수 없습니다: 아직 동기화되지 않은 환경입니다.".to_string(),
                         ctx,
                     );
                     return;
@@ -1286,7 +1286,7 @@ impl EnvironmentsPageWidget {
         let theme = appearance.theme();
         Container::new(
             Text::new(
-                "No environments match your search.",
+                "검색 결과에 해당하는 환경이 없습니다.",
                 appearance.ui_font_family(),
                 appearance.ui_font_size(),
             )
@@ -1312,12 +1312,12 @@ impl EnvironmentsPageWidget {
         const HEADER_TO_LIST_SPACING: f32 = 8.;
 
         let header = match list_scope {
-            EnvironmentListScope::Personal => Self::render_overline_header("Personal", appearance),
+            EnvironmentListScope::Personal => Self::render_overline_header("개인", appearance),
             EnvironmentListScope::Team => {
                 let shared_by_text = UserWorkspaces::as_ref(app)
                     .current_team()
-                    .map(|team| format!("Shared by Warp and {}", team.name))
-                    .unwrap_or_else(|| "Shared by Warp and your team".to_string());
+                    .map(|team| format!("Warp 및 {} 공유", team.name))
+                    .unwrap_or_else(|| "Warp 및 팀 공유".to_string());
                 Self::render_overline_header(&shared_by_text, appearance)
             }
         };
@@ -1401,13 +1401,13 @@ impl EnvironmentsPageWidget {
         };
 
         let (github_button_label, github_button_enabled) = if dropdown_state.is_loading {
-            ("Loading...", false)
+            ("불러오는 중...", false)
         } else if dropdown_state.load_error_message.is_some() {
-            ("Retry", true)
+            ("다시 시도", true)
         } else if dropdown_state.auth_url.is_some() {
-            ("Authorize", true)
+            ("인증", true)
         } else {
-            ("Get started", true)
+            ("시작하기", true)
         };
 
         let github_button = Self::render_empty_state_button(
@@ -1429,7 +1429,7 @@ impl EnvironmentsPageWidget {
 
         let local_repos_button = Self::render_empty_state_button(
             appearance,
-            "Launch agent",
+            "에이전트 실행",
             ButtonVariant::Secondary,
             view.empty_state_local_repos_button_mouse_state.clone(),
             true,
@@ -1437,7 +1437,7 @@ impl EnvironmentsPageWidget {
         );
         let local_repos_button_compact = Self::render_empty_state_button(
             appearance,
-            "Launch agent",
+            "에이전트 실행",
             ButtonVariant::Secondary,
             view.empty_state_local_repos_button_mouse_state.clone(),
             true,
@@ -1448,10 +1448,10 @@ impl EnvironmentsPageWidget {
             appearance,
             EmptyStateRowConfig {
                 icon: Icon::Github,
-                title: "Quick setup",
-                badge: Some("Suggested"),
+                title: "빠른 설정",
+                badge: Some("추천"),
                 subtitle:
-                    "Select the GitHub repositories you’d like to work with and we’ll suggest a base image and config",
+                    "사용할 GitHub 저장소를 선택하면 기본 이미지와 구성을 자동으로 제안합니다",
                 action_button: github_button,
                 compact_action_button: github_button_compact,
                 icon_size,
@@ -1462,10 +1462,10 @@ impl EnvironmentsPageWidget {
             appearance,
             EmptyStateRowConfig {
                 icon: Icon::Terminal,
-                title: "Use the agent",
+                title: "에이전트 사용",
                 badge: None,
                 subtitle:
-                    "Choose a locally set up project and we’ll help you set up an environment based on it",
+                    "로컬에 설정된 프로젝트를 선택하면 환경 설정을 도와드립니다",
                 action_button: local_repos_button,
                 compact_action_button: local_repos_button_compact,
                 icon_size,
@@ -1484,7 +1484,7 @@ impl EnvironmentsPageWidget {
         .finish();
 
         let header = Text::new(
-            "You haven’t set up any environments yet.",
+            "아직 설정된 환경이 없습니다.",
             appearance.ui_font_family(),
             appearance.ui_font_size() * 1.1,
         )
@@ -1493,7 +1493,7 @@ impl EnvironmentsPageWidget {
         .finish();
 
         let subheader = Text::new(
-            "Choose how you’d like to set up your environment:",
+            "환경 설정 방법을 선택하세요:",
             appearance.ui_font_family(),
             appearance.ui_font_size() * 0.95,
         )
@@ -1758,7 +1758,7 @@ impl EnvironmentsPageWidget {
             // since it returns a Box<dyn Element> that can only be consumed once
             let env_id_str_copy = env_id_str.clone();
             let env_id_with_copy = render_copyable_text_field(
-                CopyableTextFieldConfig::new(format!("Env ID: {}", env_id_str.clone()))
+                CopyableTextFieldConfig::new(format!("환경 ID: {}", env_id_str.clone()))
                     .with_font_size(appearance.ui_font_size() * 0.9)
                     .with_text_color(blended_colors::text_sub(theme, theme.surface_1()))
                     .with_icon_size(12.)
@@ -1813,7 +1813,7 @@ impl EnvironmentsPageWidget {
                 }
             }
 
-            let mut details_parts = vec![format!("Image: {}", env_docker_image)];
+            let mut details_parts = vec![format!("이미지: {}", env_docker_image)];
 
             if !env_github_repos.is_empty() {
                 let repos_text = env_github_repos
@@ -1821,12 +1821,12 @@ impl EnvironmentsPageWidget {
                     .map(|(owner, repo)| format!("{}/{}", owner, repo))
                     .collect::<Vec<_>>()
                     .join(", ");
-                details_parts.push(format!("Repos: {}", repos_text));
+                details_parts.push(format!("저장소: {}", repos_text));
             }
 
             if !env_setup_commands.is_empty() {
                 let commands_text = env_setup_commands.join(", ");
-                details_parts.push(format!("Setup commands: {}", commands_text));
+                details_parts.push(format!("설정 명령어: {}", commands_text));
             }
 
             // Create details section with Env ID on first line and other details below
@@ -1858,7 +1858,7 @@ impl EnvironmentsPageWidget {
             let view_runs_link = appearance
                 .ui_builder()
                 .link(
-                    "View my runs".to_string(),
+                    "내 실행 기록 보기".to_string(),
                     None,
                     Some(Box::new(move |ctx| {
                         ctx.dispatch_typed_action(WorkspaceAction::ViewAgentRunsForEnvironment {
@@ -1938,7 +1938,7 @@ impl EnvironmentsPageWidget {
                     )
                     .with_tooltip(move || {
                         share_ui_builder
-                            .tool_tip("Share".to_string())
+                            .tool_tip("공유".to_string())
                             .build()
                             .finish()
                     })
@@ -1974,7 +1974,7 @@ impl EnvironmentsPageWidget {
             if is_card_hovered {
                 edit_button = edit_button.with_tooltip(move || {
                     edit_ui_builder
-                        .tool_tip("Edit".to_string())
+                        .tool_tip("편집".to_string())
                         .build()
                         .finish()
                 });
@@ -2077,7 +2077,7 @@ impl BackingView for EnvironmentsPageView {
         _ctx: &HeaderRenderContext<'_>,
         _app: &AppContext,
     ) -> HeaderContent {
-        HeaderContent::simple("Environments")
+        HeaderContent::simple("환경")
     }
 
     fn set_focus_handle(&mut self, focus_handle: PaneFocusHandle, _ctx: &mut ViewContext<Self>) {

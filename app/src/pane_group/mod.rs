@@ -5414,7 +5414,7 @@ impl PaneGroup {
     #[allow(clippy::too_many_arguments, unused_variables)]
     fn create_session(
         startup_directory: Option<PathBuf>,
-        env_vars: HashMap<OsString, OsString>,
+        mut env_vars: HashMap<OsString, OsString>,
         is_shared_session: IsSharedSessionCreator,
         resources: TerminalViewResources,
         restored_blocks: Option<&Vec<SerializedBlockListItem>>,
@@ -5429,6 +5429,26 @@ impl PaneGroup {
         ViewHandle<TerminalView>,
         ModelHandle<Box<dyn TerminalManager>>,
     ) {
+        // Inject stored API keys as environment variables so terminal tools
+        // (e.g. OpenCode) can pick them up without separate configuration.
+        // Existing env_vars entries take precedence.
+        let api_keys: ai::api_keys::ApiKeys =
+            ai::api_keys::ApiKeyManager::handle(ctx).read(ctx, |m, _| m.keys().clone());
+        let key_pairs: &[(&str, Option<&String>)] = &[
+            ("ANTHROPIC_API_KEY", api_keys.anthropic.as_ref()),
+            ("OPENAI_API_KEY", api_keys.openai.as_ref()),
+            ("GEMINI_API_KEY", api_keys.google.as_ref()),
+            ("GOOGLE_API_KEY", api_keys.google.as_ref()),
+            ("OPENROUTER_API_KEY", api_keys.open_router.as_ref()),
+        ];
+        for (name, value) in key_pairs {
+            if let Some(key) = value {
+                env_vars
+                    .entry(OsString::from(*name))
+                    .or_insert_with(|| OsString::from(key.as_str()));
+            }
+        }
+
         cfg_if::cfg_if! {
             if #[cfg(feature = "remote_tty")] {
                 let terminal_manager: ModelHandle<Box<dyn TerminalManager>> = crate::terminal::remote_tty::TerminalManager::create_model(

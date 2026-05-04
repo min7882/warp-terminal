@@ -59,22 +59,22 @@ impl From<&DestructiveMCPConfirmationDialogVariant>
     fn from(variant: &DestructiveMCPConfirmationDialogVariant) -> Self {
         match *variant {
             DestructiveMCPConfirmationDialogVariant::DeleteLocal => DestructiveMCPConfirmationDialogDisplayOptions::new(
-                "Delete MCP server?".to_string(),
-                "This will uninstall and remove this MCP server from all your devices.".to_string(),
-                "Delete MCP".to_string(),
-                "Cancel".to_string(),
+                "MCP 서버를 삭제하시겠습니까?".to_string(),
+                "모든 기기에서 이 MCP 서버를 제거합니다.".to_string(),
+                "MCP 삭제".to_string(),
+                "취소".to_string(),
             ),
             DestructiveMCPConfirmationDialogVariant::DeleteShared => DestructiveMCPConfirmationDialogDisplayOptions::new(
-                "Delete shared MCP server?".to_string(),
-                "This will not only delete this MCP server for yourself, but also uninstall and remove this MCP server from Warp and across all of your teammates' devices.".to_string(),
-                "Delete MCP".to_string(),
-                "Cancel".to_string(),
+                "공유된 MCP 서버를 삭제하시겠습니까?".to_string(),
+                "본인뿐 아니라 팀원 모두의 기기에서 이 MCP 서버를 Warp로부터 제거합니다.".to_string(),
+                "MCP 삭제".to_string(),
+                "취소".to_string(),
             ),
             DestructiveMCPConfirmationDialogVariant::Unshare => DestructiveMCPConfirmationDialogDisplayOptions::new(
-                "Remove shared MCP server from team?".to_string(),
-                "This will uninstall and remove this MCP server from Warp and across all of your teammates' devices.".to_string(),
-                "Remove from team".to_string(),
-                "Cancel".to_string(),
+                "팀에서 공유 MCP 서버를 제거하시겠습니까?".to_string(),
+                "팀원 모두의 기기에서 이 MCP 서버를 Warp로부터 제거합니다.".to_string(),
+                "팀에서 제거".to_string(),
+                "취소".to_string(),
             ),
         }
     }

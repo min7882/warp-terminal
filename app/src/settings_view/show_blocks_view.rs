@@ -39,8 +39,8 @@ use warpui::{
 const SCROLLBAR_WIDTH: ScrollbarWidth = ScrollbarWidth::Auto;
 
 const UNSHARE_BLOCK_CONFIRMATION_DIALOG_TEXT: &str =
-    "Are you sure you want to unshare this block?\n\
-\nIt will no longer be accessible by link and will be permanently deleted from Warp servers.";
+    "이 블록의 공유를 해제하시겠습니까?\n\
+\n링크로 더 이상 접근할 수 없게 되며, Warp 서버에서 영구적으로 삭제됩니다.";
 
 #[derive(Clone, Debug)]
 struct UserOwnedBlock {
@@ -151,7 +151,7 @@ impl UserOwnedBlock {
                 ButtonVariant::Basic,
                 self.copy_button_mouse_state_handle.clone(),
             )
-            .with_text_label("Copy link".into());
+            .with_text_label("링크 복사".into());
 
         let button = if self.unshare_request_status == UnshareBlockRequestState::InFlight {
             button.disabled().build()
@@ -168,7 +168,7 @@ impl UserOwnedBlock {
         if self.unshare_request_status == UnshareBlockRequestState::InFlight {
             appearance
                 .ui_builder()
-                .label("Deleting...")
+                .label("삭제 중...")
                 .with_style(
                     UiComponentStyles::default()
                         .set_font_family_id(appearance.monospace_font_family())
@@ -245,7 +245,7 @@ impl UserOwnedBlock {
             appearance
                 .ui_builder()
                 .label(format!(
-                    "Executed on: {}",
+                    "실행 일시: {}",
                     self.time_started
                         .with_timezone(&Local)
                         .format("%a, %b %-d %Y at %-I:%M %p")
@@ -306,14 +306,14 @@ impl GetBlocksForUserRequestState {
         let ui_builder = appearance.ui_builder();
         match self {
             GetBlocksForUserRequestState::NotStarted => pad(ui_builder
-                .label("You don't have any shared blocks yet.")
+                .label("아직 공유된 블록이 없습니다.")
                 .build()
                 .finish()),
             GetBlocksForUserRequestState::InFlight => {
-                pad(ui_builder.label("Getting blocks...").build().finish())
+                pad(ui_builder.label("블록 불러오는 중...").build().finish())
             }
             GetBlocksForUserRequestState::Failed => pad(ui_builder
-                .label("Failed to load blocks. Please try again.")
+                .label("블록을 불러오지 못했습니다. 다시 시도해 주세요.")
                 .build()
                 .finish()),
             GetBlocksForUserRequestState::Done(user_blocks) => {
@@ -366,7 +366,7 @@ impl GetBlocksForUserRequestState {
                     .finish()
                 } else {
                     pad(ui_builder
-                        .label("You don't have any shared blocks yet.")
+                        .label("아직 공유된 블록이 없습니다.")
                         .build()
                         .finish())
                 }

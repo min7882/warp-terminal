@@ -17,17 +17,17 @@ use warpui::{
     Element,
 };
 
-const SPEEDBUMP_HEADER: &str = "Index Codebase?";
-const SPEEDBUMP_TEXT: &str = "Indexing helps agents quickly understand context and provide targeted solutions. Code is never stored on the server.";
+const SPEEDBUMP_HEADER: &str = "코드베이스 인덱싱?";
+const SPEEDBUMP_TEXT: &str = "인덱싱하면 에이전트가 컨텍스트를 빠르게 파악하여 정확한 솔루션을 제공할 수 있습니다. 코드는 서버에 저장되지 않습니다.";
 /// Uniform padding around the banner
 const PADDING: f32 = 12.;
 /// Text for the button that allows execution
-const ALLOW_BUTTON_TEXT: &str = "Index codebase";
-const ALLOW_SETTINGS_TEXT: &str = "Allow automatic indexing";
-const DISMISS_FOREVER_BUTTON_TEXT: &str = "Don't show again";
+const ALLOW_BUTTON_TEXT: &str = "코드베이스 인덱싱";
+const ALLOW_SETTINGS_TEXT: &str = "자동 인덱싱 허용";
+const DISMISS_FOREVER_BUTTON_TEXT: &str = "다시 표시 안 함";
 
-const INDEXING_HEADER: &str = "Indexing codebase";
-const VIEW_STATUS_BUTTON_TEXT: &str = "View status";
+const INDEXING_HEADER: &str = "코드베이스 인덱싱 중";
+const VIEW_STATUS_BUTTON_TEXT: &str = "상태 보기";
 
 #[derive(PartialEq, Clone)]
 pub enum VisibilityState {
